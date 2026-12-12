@@ -8,7 +8,8 @@
 //     d: "89(6), V589",                volume / pages (optional)
 //     s: "Under review",               status badge (optional)
 //     link: "https://...",             paper link (optional)
-//     code: "https://github.com/..."   code link (optional)
+//     code: "https://github.com/...",  code link (optional)
+//     pdf: "gno-2026.pdf"              PDF file name in assets/papers/ (optional; a full link also works)
 //   },
 // Add new papers at the top of the list. Your own name is highlighted automatically.
 // Put a * after a name to mark the corresponding author, e.g. SC + "*".

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="最新动态 | 程时俊">News | Shijun Cheng</title>
+<meta name="description" content="News and updates from Shijun Cheng.">
+<meta property="og:title" content="News | Shijun Cheng">
+<meta property="og:description" content="News and updates from Shijun Cheng.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+// Choose the language before the page is drawn: the saved choice, else the browser's language.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="index.html">Shijun Cheng <span>程时俊</span></a>
+<div class="menu">
+<a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="news.html" aria-current="page"><span class="en">News</span><span class="zh">动态</span></a>
+<a href="research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+<a href="publications.html"><span class="en">Publications</span><span class="zh">论文</span></a>
+<a href="experience.html"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+<a href="education.html"><span class="en">Education</span><span class="zh">教育背景</span></a>
+<a href="service.html"><span class="en">Service</span><span class="zh">学术服务</span></a>
+<a href="assets/Shijun_Cheng_CV.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+<button type="button" class="lang-btn" id="lang-btn" title="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+
+<header class="page-head">
+<div class="kicker cyan"><span class="en">NEWS</span><span class="zh">动态</span></div>
+<h1><span class="en">News</span><span class="zh">最新动态</span></h1>
+</header>
+<section class="section news-page">
+<div id="news-list"><p class="note"><span class="en">News needs JavaScript to show.</span><span class="zh">动态需要启用 JavaScript 才能显示。</span></p></div>
+</section>
+<footer class="site-footer">
+<div class="who">
+<strong><span class="en">Shijun Cheng</span><span class="zh">程时俊</span></strong>
+<div><span class="en">Research Scientist, DeepWave Consortium</span><span class="zh">DeepWave 联盟 研究科学家</span></div>
+<div><span class="en">KAUST, Thuwal, Saudi Arabia</span><span class="zh">沙特阿拉伯 图瓦 阿卜杜拉国王科技大学</span></div>
+</div>
+<div class="links">
+<a href="mailto:sjcheng.academic@gmail.com">sjcheng.academic@gmail.com</a>
+<a href="https://github.com/sunnymontas927" target="_blank" rel="noopener">GitHub</a>
+<a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://www.linkedin.com/in/shijun-cheng-38598a291/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</footer>
+</div>
+<script src="data/news.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

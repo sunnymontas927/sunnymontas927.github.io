@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="研究方向 | 程时俊">Research | Shijun Cheng</title>
+<meta name="description" content="Research of Shijun Cheng: neural networks for seismic processing, velocity model building, wavefield simulation and seismic foundation models.">
+<meta property="og:title" content="Research | Shijun Cheng">
+<meta property="og:description" content="Research of Shijun Cheng: neural networks for seismic processing, velocity model building, wavefield simulation and seismic foundation models.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+// Choose the language before the page is drawn: the saved choice, else the browser's language.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="index.html">Shijun Cheng <span>程时俊</span></a>
+<div class="menu">
+<a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="news.html"><span class="en">News</span><span class="zh">动态</span></a>
+<a href="research.html" aria-current="page"><span class="en">Research</span><span class="zh">研究</span></a>
+<a href="publications.html"><span class="en">Publications</span><span class="zh">论文</span></a>
+<a href="experience.html"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+<a href="education.html"><span class="en">Education</span><span class="zh">教育背景</span></a>
+<a href="service.html"><span class="en">Service</span><span class="zh">学术服务</span></a>
+<a href="assets/Shijun_Cheng_CV.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+<button type="button" class="lang-btn" id="lang-btn" title="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+
+<header class="page-head">
+<div class="kicker cyan"><span class="en">RESEARCH</span><span class="zh">研究方向</span></div>
+<h1><span class="en">Where neural networks meet seismology</span><span class="zh">神经网络与地震学的交汇</span></h1>
+<p class="en">I develop neural networks that process, image and invert seismic data. My work brings generative diffusion models, self-supervised learning and physics-informed networks into exploration seismology.</p><p class="zh">我致力于发展用于地震数据处理、成像与反演的神经网络方法，将生成式扩散模型、自监督学习和物理信息神经网络引入勘探地震学。</p>
+</header>
+
+<svg class="diagram" viewBox="0 0 1120 400" role="img" aria-label="Recorded seismic traces pass through a neural network, which outputs a layered subsurface velocity model / 地震记录经神经网络得到地下速度模型">
+<rect x="0.5" y="0.5" width="1119" height="399" rx="12" style="fill: var(--panel); stroke: var(--line)"></rect>
+<g fill="none" style="stroke: var(--ink)" stroke-width="1.5" stroke-linejoin="round">
+<path d="M60 50 v112 q13 7 0 14 q-10 6 0 12 v44 q10 6 0 12 q-8 5 0 10 v40 q7 4 0 8 q-5 4 0 8 V350" opacity="0.55"></path>
+<path d="M92 50 v78 q13 7 0 14 q-10 6 0 12 v54 q10 6 0 12 q-8 5 0 10 v48 q7 4 0 8 q-5 4 0 8 V350" opacity="0.65"></path>
+<path d="M124 50 v52 q13 7 0 14 q-10 6 0 12 v62 q10 6 0 12 q-8 5 0 10 v54 q7 4 0 8 q-5 4 0 8 V350" opacity="0.78"></path>
+<path d="M156 50 v36 q13 7 0 14 q-10 6 0 12 v68 q10 6 0 12 q-8 5 0 10 v58 q7 4 0 8 q-5 4 0 8 V350" opacity="0.9"></path>
+<path d="M188 50 v30 q13 7 0 14 q-10 6 0 12 v70 q10 6 0 12 q-8 5 0 10 v60 q7 4 0 8 q-5 4 0 8 V350"></path>
+<path d="M220 50 v36 q13 7 0 14 q-10 6 0 12 v68 q10 6 0 12 q-8 5 0 10 v58 q7 4 0 8 q-5 4 0 8 V350" opacity="0.9"></path>
+<path d="M252 50 v52 q13 7 0 14 q-10 6 0 12 v62 q10 6 0 12 q-8 5 0 10 v54 q7 4 0 8 q-5 4 0 8 V350" opacity="0.78"></path>
+<path d="M284 50 v78 q13 7 0 14 q-10 6 0 12 v54 q10 6 0 12 q-8 5 0 10 v48 q7 4 0 8 q-5 4 0 8 V350" opacity="0.65"></path>
+<path d="M316 50 v112 q13 7 0 14 q-10 6 0 12 v44 q10 6 0 12 q-8 5 0 10 v40 q7 4 0 8 q-5 4 0 8 V350" opacity="0.55"></path>
+</g>
+<g fill="none" style="stroke: var(--hl)" stroke-width="2" stroke-linecap="round">
+<path d="M352 200 H430 M420 192 L430 200 L420 208"></path>
+<path d="M740 200 H800 M790 192 L800 200 L790 208"></path>
+</g>
+<path class="flowA" fill="none" style="stroke: var(--accent)" stroke-width="1.2" opacity="0.7" d="M470 110L590 80M470 110L590 140M470 110L590 200M470 110L590 260M470 110L590 320M470 170L590 80M470 170L590 140M470 170L590 200M470 170L590 260M470 170L590 320M470 230L590 80M470 230L590 140M470 230L590 200M470 230L590 260M470 230L590 320M470 290L590 80M470 290L590 140M470 290L590 200M470 290L590 260M470 290L590 320"></path>
+<path class="flowA" fill="none" style="stroke: var(--accent)" stroke-width="1.2" opacity="0.7" d="M590 80L710 110M590 80L710 170M590 80L710 230M590 80L710 290M590 140L710 110M590 140L710 170M590 140L710 230M590 140L710 290M590 200L710 110M590 200L710 170M590 200L710 230M590 200L710 290M590 260L710 110M590 260L710 170M590 260L710 230M590 260L710 290M590 320L710 110M590 320L710 170M590 320L710 230M590 320L710 290"></path>
+<g style="fill: var(--panel); stroke: var(--accent)" stroke-width="2">
+<circle class="nodeA" cx="470" cy="110" r="10"></circle>
+<circle class="nodeA" cx="470" cy="170" r="10"></circle>
+<circle class="nodeA" cx="470" cy="230" r="10"></circle>
+<circle class="nodeA" cx="470" cy="290" r="10"></circle>
+<circle class="nodeB" cx="590" cy="80" r="10"></circle>
+<circle class="nodeB" cx="590" cy="140" r="10"></circle>
+<circle class="nodeB" cx="590" cy="200" r="10"></circle>
+<circle class="nodeB" cx="590" cy="260" r="10"></circle>
+<circle class="nodeB" cx="590" cy="320" r="10"></circle>
+<circle class="nodeC" cx="710" cy="110" r="10"></circle>
+<circle class="nodeC" cx="710" cy="170" r="10"></circle>
+<circle class="nodeC" cx="710" cy="230" r="10"></circle>
+<circle class="nodeC" cx="710" cy="290" r="10"></circle>
+</g>
+<clipPath id="modelA"><rect x="820" y="60" width="260" height="280" rx="8"></rect></clipPath>
+<g clip-path="url(#modelA)">
+<rect x="820" y="60" width="260" height="280" fill="#243B8F"></rect>
+<path d="M820 110 C900 96 980 124 1080 106 V340 H820 Z" fill="#2C66B8"></path>
+<path d="M820 156 C900 172 990 140 1080 160 V340 H820 Z" fill="#3A9DB8"></path>
+<path d="M820 200 C910 186 990 216 1080 198 V340 H820 Z" fill="#7CC79A"></path>
+<path d="M820 244 C900 258 1000 230 1080 248 V340 H820 Z" fill="#EFD468"></path>
+<path d="M820 286 C910 274 1000 300 1080 284 V340 H820 Z" fill="#EE9A42"></path>
+<path d="M820 318 C900 326 1000 310 1080 320 V340 H820 Z" fill="#D5522E"></path>
+<path d="M930 340 C926 290 940 230 968 210 C996 192 1030 206 1040 240 C1050 280 1046 310 1052 340 Z" fill="#F4F1EA"></path>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1.5" style="fill: var(--muted)" text-anchor="middle">
+<text class="en" x="188" y="382">SEISMIC DATA</text>
+<text class="en" x="590" y="382">NEURAL NETWORK</text>
+<text class="en" x="950" y="382">SUBSURFACE MODEL</text>
+<text class="zh" x="188" y="382" font-size="15">地震数据</text>
+<text class="zh" x="590" y="382" font-size="15">神经网络</text>
+<text class="zh" x="950" y="382" font-size="15">地下模型</text>
+</g>
+</svg>
+
+
+<section class="section">
+<div class="kicker"><span class="en">RESEARCH AREAS</span><span class="zh">主要方向</span></div>
+<div class="grid">
+<div class="card area">
+<h2 class="en">Seismic processing</h2><h2 class="zh">地震数据处理</h2>
+<p class="en">Denoising, multiple suppression and trace reconstruction learned directly from field data.</p><p class="zh">直接从野外数据中学习去噪、多次波压制与地震道重建。</p>
+<div class="en tag">Self-supervised learning</div><div class="zh tag">自监督学习</div>
+</div>
+<div class="card area">
+<h2 class="en">Velocity model building and inversion</h2><h2 class="zh">速度建模与反演</h2>
+<p class="en">Generative priors that guide velocity estimation and full waveform inversion.</p><p class="zh">利用生成式先验引导速度估计与全波形反演。</p>
+<div class="en tag">Diffusion models · FWI</div><div class="zh tag">扩散模型 · 全波形反演</div>
+</div>
+<div class="card area">
+<h2 class="en">Wavefield simulation</h2><h2 class="zh">波场模拟</h2>
+<p class="en">Neural solvers and generative propagators for the wave equation.</p><p class="zh">面向波动方程的神经网络求解器与生成式波场传播算子。</p>
+<div class="en tag">PINNs · Neural operators</div><div class="zh tag">物理信息神经网络 · 神经算子</div>
+</div>
+<div class="card area">
+<h2 class="en">Seismic foundation models</h2><h2 class="zh">地震基础模型</h2>
+<p class="en">One pretrained network that serves many processing tasks.</p><p class="zh">一个预训练网络同时服务于多种地震处理任务。</p>
+<div class="en tag">Generative pretraining</div><div class="zh tag">生成式预训练</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="work-head">
+<div class="kicker"><span class="en">SELECTED WORK</span><span class="zh">代表性工作</span></div>
+<a href="publications.html"><span class="en">All publications →</span><span class="zh">全部论文 →</span></a>
+</div>
+<div class="works">
+<article class="work">
+<img loading="lazy" src="assets/img/diffvmb.jpg" alt="DiffVMB figure: a velocity model split into shallow and deep patches, and the conditional diffusion process that generates the deep patch">
+<div class="body">
+<div class="name">DiffVMB</div>
+<div class="title">Shallow-to-deep velocity model building via diffusion models</div>
+<div class="meta">S. Cheng, R. Harsuko, T. Alkhalifah · <span class="en">arXiv preprint, under review in Geophysics</span><span class="zh">arXiv 预印本，Geophysics 审稿中</span></div>
+<div class="links"><a href="https://arxiv.org/abs/2609.26454" target="_blank" rel="noopener"><span class="en">Part I</span><span class="zh">第一部分</span></a><a href="https://arxiv.org/abs/2609.26482" target="_blank" rel="noopener"><span class="en">Part II</span><span class="zh">第二部分</span></a><a href="https://github.com/DeepWave-KAUST/DiffVMB-pub" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div>
+</article>
+<article class="work">
+<img loading="lazy" src="assets/img/gsfm.jpg" alt="Overview figure of the generative seismic foundation model: pretraining on synthetic data, fine-tuning on real data">
+<div class="body">
+<div class="name">GSFM</div>
+<div class="title">A generative foundation model for an all-in-one seismic processing framework</div>
+<div class="meta">S. Cheng, R. Harsuko, T. Alkhalifah · <span class="en">Surveys in Geophysics, 2025</span><span class="zh">Surveys in Geophysics，2025</span></div>
+<div class="links"><a href="https://link.springer.com/article/10.1007/s10712-025-09912-9" target="_blank" rel="noopener"><span class="en">Paper</span><span class="zh">论文</span></a><a href="https://github.com/DeepWave-KAUST/GSFM_pub" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div>
+</article>
+<article class="work">
+<img loading="lazy" src="assets/img/gno.jpg" alt="Diagram of the generative neural operator: a diffusion process over wavefields conditioned on a background wavefield and velocity">
+<div class="body">
+<div class="name">GNO</div>
+<div class="title">Seismic wavefield solutions via physics-guided generative neural operator</div>
+<div class="meta">S. Cheng, M. H. Taufik, T. Alkhalifah · <span class="en">Geophysics, 2026</span><span class="zh">Geophysics，2026</span></div>
+<div class="links"><a href="https://pubs.geoscienceworld.org/seg/geophysics/article/91/5/F13/734313/Seismic-wavefield-solutions-via-physics-guided" target="_blank" rel="noopener"><span class="en">Paper</span><span class="zh">论文</span></a><a href="https://github.com/DeepWave-KAUST/GNO-pub" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div>
+</article>
+<article class="work">
+<img loading="lazy" src="assets/img/meta-lrpinn.jpg" alt="Network architecture of Meta-LRPINN: a frequency branch that sets the singular values of low-rank layers in a physics-informed network">
+<div class="body">
+<div class="name">Meta-LRPINN</div>
+<div class="title">Multifrequency wavefield solutions for variable velocity models using meta-learning enhanced low-rank physics-informed neural network</div>
+<div class="meta">S. Cheng, T. Alkhalifah · <span class="en">Geophysical Journal International, 2025</span><span class="zh">Geophysical Journal International，2025</span></div>
+<div class="links"><a href="https://academic.oup.com/gji/article/244/1/ggaf417/8292609" target="_blank" rel="noopener"><span class="en">Paper</span><span class="zh">论文</span></a><a href="https://github.com/DeepWave-KAUST/Meta-LRPINN-pub" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div>
+</article>
+<article class="work">
+<img loading="lazy" src="assets/img/ssl-denoising.jpg" alt="Workflow of the self-supervised denoising method: iterative data refinement from a noisier-noisy dataset">
+<div class="body">
+<div class="name">SSL denoising</div>
+<div class="title">An effective self-supervised learning method for attenuating various types of seismic noise</div>
+<div class="meta">S. Cheng, Z. Cheng, C. Jiang, W. Mao, Q. Zhang · <span class="en">Geophysics, 2024</span><span class="zh">Geophysics，2024</span></div>
+<div class="links"><a href="https://pubs.geoscienceworld.org/seg/geophysics/article/89/6/V589/649349/An-effective-self-supervised-learning-method-for" target="_blank" rel="noopener"><span class="en">Paper</span><span class="zh">论文</span></a></div>
+</div>
+</article>
+<article class="work">
+<img loading="lazy" src="assets/img/ssl-low-frequency.png" alt="Workflow of self-supervised low-frequency extrapolation using iterative data refinement and a high-pass filter">
+<div class="body">
+<div class="name">SSL low-frequency extrapolation</div>
+<div class="title">A self-supervised learning framework for seismic low-frequency extrapolation</div>
+<div class="meta">S. Cheng, Y. Wang, Q. Zhang, R. Harsuko, T. Alkhalifah · <span class="en">JGR: Machine Learning and Computation, 2024</span><span class="zh">JGR: Machine Learning and Computation，2024</span></div>
+<div class="links"><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JH000157" target="_blank" rel="noopener"><span class="en">Paper</span><span class="zh">论文</span></a><a href="https://github.com/DeepWave-KAUST/SSL-Lowfrequency-extrapolation" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div>
+</article>
+</div>
+</section>
+<footer class="site-footer">
+<div class="who">
+<strong><span class="en">Shijun Cheng</span><span class="zh">程时俊</span></strong>
+<div><span class="en">Research Scientist, DeepWave Consortium</span><span class="zh">DeepWave 联盟 研究科学家</span></div>
+<div><span class="en">KAUST, Thuwal, Saudi Arabia</span><span class="zh">沙特阿拉伯 图瓦 阿卜杜拉国王科技大学</span></div>
+</div>
+<div class="links">
+<a href="mailto:sjcheng.academic@gmail.com">sjcheng.academic@gmail.com</a>
+<a href="https://github.com/sunnymontas927" target="_blank" rel="noopener">GitHub</a>
+<a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://www.linkedin.com/in/shijun-cheng-38598a291/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</footer>
+</div>
+<script src="js/site.js"></script>
+</body>
+</html>

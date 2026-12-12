@@ -1,61 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publications | Shijun Cheng</title>
+<title data-zh="论文发表 | 程时俊">Publications | Shijun Cheng</title>
 <meta name="description" content="Journal and conference publications of Shijun Cheng, Research Scientist at KAUST, on neural networks for exploration seismology.">
+<meta property="og:title" content="Publications | Shijun Cheng">
+<meta property="og:description" content="Journal and conference publications of Shijun Cheng, Research Scientist at KAUST, on neural networks for exploration seismology.">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+// Choose the language before the page is drawn: the saved choice, else the browser's language.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="wrap">
-
 <nav class="site-nav" aria-label="Main">
+<div class="wrap">
 <a class="brand" href="index.html">Shijun Cheng <span>程时俊</span></a>
-<div class="links">
-<a href="index.html#about">About</a>
-<a href="index.html#experience">Experience</a>
-<a href="index.html#education">Education</a>
-<a href="index.html#research">Research</a>
-<a href="publications.html" aria-current="page">Publications</a>
-<a href="index.html#news">News</a>
-<a href="index.html#service">Service</a>
-<a href="assets/Shijun_Cheng_CV.pdf">CV</a>
+<div class="menu">
+<a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="news.html"><span class="en">News</span><span class="zh">动态</span></a>
+<a href="research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+<a href="publications.html" aria-current="page"><span class="en">Publications</span><span class="zh">论文</span></a>
+<a href="experience.html"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+<a href="education.html"><span class="en">Education</span><span class="zh">教育背景</span></a>
+<a href="service.html"><span class="en">Service</span><span class="zh">学术服务</span></a>
+<a href="assets/Shijun_Cheng_CV.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+<button type="button" class="lang-btn" id="lang-btn" title="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+</div>
 </div>
 </nav>
+<div class="wrap">
 
 <header class="page-head">
-<div class="kicker">PUBLICATIONS</div>
-<h1>Papers and talks</h1>
-<p><span id="journal-count">45</span> journal articles and preprints, and <span id="conference-count">28</span> conference papers. An up-to-date list with citations is on <a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>.</p>
+<div class="kicker cyan"><span class="en">PUBLICATIONS</span><span class="zh">论文发表</span></div>
+<h1><span class="en">Papers and talks</span><span class="zh">论文与报告</span></h1>
+<p class="en"><span class="journal-count">45</span> journal articles and preprints, and <span class="conference-count">28</span> conference papers. An up-to-date list with citations is on <a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>.</p>
+<p class="zh">共有期刊论文与预印本 <span class="journal-count">45</span> 篇，会议论文 <span class="conference-count">28</span> 篇。包含引用信息的最新列表见 <a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>。</p>
 <div class="tabs" role="group" aria-label="Filter publications">
-<button type="button" data-show="all" aria-pressed="true">All</button>
-<button type="button" data-show="journals" aria-pressed="false">Journal articles</button>
-<button type="button" data-show="conferences" aria-pressed="false">Conference papers</button>
+<button type="button" data-show="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+<button type="button" data-show="journals" aria-pressed="false"><span class="en">Journal articles</span><span class="zh">期刊论文</span></button>
+<button type="button" data-show="conferences" aria-pressed="false"><span class="en">Conference papers</span><span class="zh">会议论文</span></button>
 </div>
 </header>
 
 <main>
 <section class="pub-section" id="journals">
-<h2>Journal articles and preprints <span style="color: #F2A93B; text-transform: none; letter-spacing: 0.04em; white-space: nowrap">(* denotes corresponding author)</span></h2>
-<div id="journal-list"><p class="note">The publication list needs JavaScript. You can also find it on Google Scholar.</p></div>
+<h2><span class="en">Journal articles and preprints</span><span class="zh">期刊论文与预印本</span> <span class="star"><span class="en">(* denotes corresponding author)</span><span class="zh">（* 表示通讯作者）</span></span></h2>
+<div id="journal-list"><p class="note"><span class="en">The publication list needs JavaScript. You can also find it on Google Scholar.</span><span class="zh">论文列表需要启用 JavaScript 才能显示，也可在 Google Scholar 查看。</span></p></div>
 </section>
 
 <section class="pub-section" id="conferences">
-<h2>Conference papers</h2>
+<h2><span class="en">Conference papers</span><span class="zh">会议论文</span></h2>
 <div id="conference-list"></div>
 </section>
 </main>
-
 <footer class="site-footer">
 <div class="who">
-<strong>Shijun Cheng</strong>
-<div>Research Scientist, DeepWave Consortium</div>
-<div>KAUST, Thuwal, Saudi Arabia</div>
+<strong><span class="en">Shijun Cheng</span><span class="zh">程时俊</span></strong>
+<div><span class="en">Research Scientist, DeepWave Consortium</span><span class="zh">DeepWave 联盟 研究科学家</span></div>
+<div><span class="en">KAUST, Thuwal, Saudi Arabia</span><span class="zh">沙特阿拉伯 图瓦 阿卜杜拉国王科技大学</span></div>
 </div>
 <div class="links">
 <a href="mailto:sjcheng.academic@gmail.com">sjcheng.academic@gmail.com</a>
@@ -64,7 +79,6 @@
 <a href="https://www.linkedin.com/in/shijun-cheng-38598a291/" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 </footer>
-
 </div>
 <script src="data/publications.js"></script>
 <script src="js/site.js"></script>
