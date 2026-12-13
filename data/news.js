@@ -9,6 +9,12 @@
 // You may use simple links in the text: <a href="https://...">link text</a>
 window.NEWS = [
   { date: "Dec 2026",
+    title: "Self-supervised multiple suppression paper accepted in Geophysics",
+    title_zh: "自监督表面相关多次波压制论文被 Geophysics 接收",
+    text: "Our paper <em>Self-supervised surface-related multiple suppression with multidimensional convolution</em>, with Ning Wang and Tariq Alkhalifah, has been accepted for publication in Geophysics.",
+    text_zh: "我们与 Ning Wang、Tariq Alkhalifah 合作的论文 <em>Self-supervised surface-related multiple suppression with multidimensional convolution</em> 已被 Geophysics 接收。",
+    page: "news/2026-ssl-mdc-geophysics.html" },
+  { date: "Dec 2026",
     title: "Best Oral Award for Integrated Geosciences at IMAGE 2026",
     title_zh: "荣获 IMAGE 2026 综合地球科学最佳口头报告奖",
     text: "Our oral presentation <em>Learning to propagate: Seismic wavefield modeling with diffusion models</em> received the Best Oral Award for Integrated Geosciences at IMAGE 2026, hosted by SEG and AAPG.",

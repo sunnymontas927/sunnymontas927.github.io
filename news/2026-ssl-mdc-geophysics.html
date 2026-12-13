@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="自监督表面相关多次波压制论文被 Geophysics 接收 | 程时俊">Self-supervised multiple suppression paper accepted in Geophysics | Shijun Cheng</title>
+<meta name="description" content="Our paper Self-supervised surface-related multiple suppression with multidimensional convolution, by Shijun Cheng, Ning Wang and Tariq Alkhalifah, has been accepted for publication in Geophysics.">
+<meta property="og:title" content="Self-supervised multiple suppression paper accepted in Geophysics | Shijun Cheng">
+<meta property="og:description" content="Our paper Self-supervised surface-related multiple suppression with multidimensional convolution, by Shijun Cheng, Ning Wang and Tariq Alkhalifah, has been accepted for publication in Geophysics.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+// Choose the language before the page is drawn: the saved choice, else the browser's language.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="../index.html">Shijun Cheng <span>程时俊</span></a>
+<div class="menu">
+<a href="../index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="../news.html" aria-current="page"><span class="en">News</span><span class="zh">动态</span></a>
+<a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+<a href="../publications.html"><span class="en">Publications</span><span class="zh">论文</span></a>
+<a href="../experience.html"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+<a href="../education.html"><span class="en">Education</span><span class="zh">教育背景</span></a>
+<a href="../service.html"><span class="en">Service</span><span class="zh">学术服务</span></a>
+<a href="../assets/Shijun_Cheng_CV.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+<button type="button" class="lang-btn" id="lang-btn" title="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+
+<article class="story">
+<a class="back" href="../news.html"><span class="en">← All news</span><span class="zh">← 全部动态</span></a>
+<div class="kicker cyan"><span class="en">DEC 2026 · PUBLICATION</span><span class="zh">2026.12 · 论文</span></div>
+<h1><span class="en">Self-supervised multiple suppression paper accepted in Geophysics</span><span class="zh">自监督表面相关多次波压制论文被 Geophysics 接收</span></h1>
+<div class="en story-meta">Geophysics · Accepted · KAUST DeepWave Consortium</div><div class="zh story-meta">Geophysics · 已接收 · KAUST DeepWave 联盟</div>
+
+<div class="story-body">
+<p class="en">I am happy to share that our paper on self-supervised surface-related multiple suppression has been accepted for publication in <em>Geophysics</em>. This is joint work with Ning Wang and Tariq Alkhalifah at KAUST.</p>
+<p class="zh">很高兴与大家分享，我们关于自监督表面相关多次波压制的论文已被 <em>Geophysics</em> 接收。这是我与 KAUST 的 Ning Wang 和 Tariq Alkhalifah 教授合作完成的工作。</p>
+<blockquote>
+<div class="q-title">Self-supervised surface-related multiple suppression with multidimensional convolution</div>
+<div class="q-authors">Shijun Cheng, Ning Wang, Tariq Alkhalifah</div>
+</blockquote>
+
+<h2><span class="en">The problem</span><span class="zh">研究背景</span></h2>
+<p class="en">Surface-related multiples are waves that bounce between the free surface and subsurface interfaces before they are recorded. They overlap with primary reflections, hide them, and leave false layers in migrated images. Wave-equation methods such as SRME work well but are expensive, and they usually need an accurate source wavelet or prior knowledge of the subsurface. Supervised networks can learn from synthetic data with known answers, but they often lose accuracy on field data, where a multiple-free label simply does not exist.</p>
+<p class="zh">表面相关多次波是在自由表面与地下界面之间多次反射后才被接收的波。它们与一次反射波相互重叠，会掩盖有效信号，并在偏移剖面中形成虚假同相轴。以 SRME 为代表的波动方程类方法效果可靠，但计算量大，而且通常需要准确的子波或地下模型先验。监督学习网络可以借助有标准答案的合成数据训练，但迁移到实际资料时效果往往下降，因为实际资料中并不存在不含多次波的标签。</p>
+
+<h2><span class="en">Our idea</span><span class="zh">方法思路</span></h2>
+<p class="en">We train the network on the observed data alone. A multidimensional convolution (MDC) of the recorded data with itself produces artificial multiples that sit at the same times and positions as the real ones, though with a different amplitude and wavelet. Following the Noisier2Noise idea, we add these artificial multiples, scaled by a factor α, to the raw data to build a noisier input, and the network learns to map it back to the raw data. The factor α is drawn at random from a small range chosen by comparing the amplitude of the artificial multiples with the multiples in the data.</p>
+<p class="zh">我们只用观测数据本身来训练网络。将记录数据与自身做一次多维卷积（MDC），就能得到人工多次波，它们与真实多次波的时间和空间位置一致，只是振幅和子波不同。借鉴 Noisier2Noise 的思路，我们把乘以缩放因子 α 的人工多次波加到原始数据上，构造出多次波更强的输入，让网络学习把它还原为原始数据。α 在一个小范围内随机取值，这个范围通过比较人工多次波与数据中多次波的振幅来确定。</p>
+<p class="en">Training runs in two stages. A warm-up stage gives the network a first sense of what the multiples look like. An iterative data refinement (IDR) stage then uses the network's own predictions as new labels, so the inputs and labels become cleaner from epoch to epoch. The MDC is computed only once before training, and the method needs neither a source wavelet nor a velocity model. We use a modified U-Net on purpose, to show that the approach does not depend on a special network design.</p>
+<p class="zh">训练分为两个阶段。预热阶段让网络初步认识多次波的特征；随后的迭代数据精化（IDR）阶段把网络自己的预测作为新的标签，使输入和标签随训练轮次逐步变得更干净。MDC 只需在训练前计算一次，整个方法既不需要子波，也不需要速度模型。我们有意采用改进的 U-Net 这种常规结构，以说明方法本身不依赖特殊的网络设计。</p>
+
+<h2><span class="en">Results</span><span class="zh">主要结果</span></h2>
+<p class="en">We tested the method on a layered model, the Otway model, and the Mobil AVO Viking Graben Line 12 marine field data. In each case it removed most of the surface-related multiple energy while keeping the primaries. On the field data, the image migrated from our processed gathers no longer shows a false reflection that has no match in the well impedance profile.</p>
+<p class="zh">我们在层状模型、Otway 模型以及 Mobil AVO Viking Graben Line 12 海洋实际资料上验证了该方法。三个算例中，方法都压制了大部分表面相关多次波能量，同时保留了一次反射波。在实际资料上，用处理后道集得到的偏移剖面中，一个在井阻抗曲线上没有对应层位的虚假反射被消除了。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/ssl-mdc/field-gather.jpg" alt="Field shot gather before and after multiple suppression" loading="lazy">
+<figcaption><span class="en">Field data. (a) A preprocessed marine shot gather with direct arrivals removed. (b) Multiples generated by MDC, with scaled amplitude. (c) The network prediction. (d) The removed part, which lines up with the MDC multiples.</span><span class="zh">实际资料。(a) 预处理后并去除直达波的海洋炮集；(b) MDC 生成的多次波（振幅已缩放）；(c) 网络预测结果；(d) 被压制的部分，与 MDC 多次波位置一致。</span></figcaption>
+</figure>
+
+<figure class="story-fig">
+<img src="../assets/news/ssl-mdc/field-migration-zoom.jpg" alt="Zoomed migrated field image near the well before and after multiple suppression" loading="lazy">
+<figcaption><span class="en">Zoom of the migrated field image near the well, with the impedance profile in red. (a) From the original data, a false reflection appears (yellow arrow). (b) From our multiple-suppressed data, it is gone.</span><span class="zh">实际资料偏移剖面在井附近的局部放大，红线为井阻抗曲线。(a) 原始数据的偏移结果中出现虚假反射（黄色箭头）；(b) 多次波压制后的结果中该虚假反射消失。</span></figcaption>
+</figure>
+
+<p class="en">We also compared the method with SRME using local least-squares adaptive subtraction (Local LS-SRME) on the layered model, with no wavelet given to either method. Local LS-SRME left visible residual multiples, while our method removed them across the whole gather. Training took about 10 minutes on one GPU, while Local LS-SRME took about 16 minutes on a 112-core CPU, and its cost grows with the number of shots.</p>
+<p class="zh">我们还在层状模型上与采用局部最小二乘自适应相减的 SRME（Local LS-SRME）进行了对比，两种方法都没有使用子波信息。Local LS-SRME 的结果中仍有明显的残留多次波，而本文方法在整个道集上都压制了多次波。网络训练在单块 GPU 上约需 10 分钟，而 Local LS-SRME 在 112 核 CPU 上约需 16 分钟，并且其计算量随炮数线性增加。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/ssl-mdc/srme-comparison.jpg" alt="Comparison between the self-supervised method and Local LS-SRME on the layered model" loading="lazy">
+<figcaption><span class="en">Layered model. (a) Original gather with multiples. (b) Our result. (c) Local LS-SRME, with residual multiples marked by red arrows. (d, e) What each method removed.</span><span class="zh">层状模型。(a) 含多次波的原始道集；(b) 本文方法结果；(c) Local LS-SRME 结果，红色箭头指示残留多次波；(d, e) 两种方法各自去除的部分。</span></figcaption>
+</figure>
+
+<p class="en">The code, data and trained models are openly available, so the results can be reproduced. Many thanks to Ning Wang and Tariq Alkhalifah, and to the editors and reviewers whose comments helped improve the paper.</p>
+<p class="zh">论文代码、数据和训练好的模型均已开源，方便复现结果。感谢 Ning Wang 和 Tariq Alkhalifah 教授，也感谢编辑和审稿人提出的宝贵意见。</p>
+
+<div class="story-links">
+<a href="../assets/papers/2026-surface-related-multiple-suppression.pdf"><span class="en">Paper (PDF)</span><span class="zh">论文 PDF</span></a>
+<a href="https://arxiv.org/abs/2505.00419" target="_blank" rel="noopener">arXiv</a>
+<a href="https://github.com/DeepWave-KAUST/SSL-Multiples-Attenuation-pub" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a>
+<a href="https://doi.org/10.5281/zenodo.22036017" target="_blank" rel="noopener"><span class="en">Data and trained models</span><span class="zh">数据与训练模型</span></a>
+</div>
+</div>
+</article>
+<footer class="site-footer">
+<div class="who">
+<strong><span class="en">Shijun Cheng</span><span class="zh">程时俊</span></strong>
+<div><span class="en">Research Scientist, DeepWave Consortium</span><span class="zh">DeepWave 联盟 研究科学家</span></div>
+<div><span class="en">KAUST, Thuwal, Saudi Arabia</span><span class="zh">沙特阿拉伯 图瓦 阿卜杜拉国王科技大学</span></div>
+</div>
+<div class="links">
+<a href="mailto:sjcheng.academic@gmail.com">sjcheng.academic@gmail.com</a>
+<a href="https://github.com/sunnymontas927" target="_blank" rel="noopener">GitHub</a>
+<a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://www.linkedin.com/in/shijun-cheng-38598a291/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</footer>
+</div>
+<script src="../js/site.js"></script>
+</body>
+</html>
