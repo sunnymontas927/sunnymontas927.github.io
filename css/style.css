@@ -115,6 +115,8 @@ html[data-lang="zh"] .kicker { letter-spacing: 0.06em; }
 .story-fig { margin: 4px 0; }
 .story-fig img { width: 100%; height: auto; display: block; padding: 12px; background: #FFFFFF; border-radius: 8px; border: 1px solid var(--line); }
 .story-fig figcaption { font-size: 14px; line-height: 1.6; color: var(--muted); padding-top: 10px; }
+.story-fig.narrow { max-width: 560px; align-self: center; width: 100%; }
+.story .eq { overflow-x: auto; overflow-y: hidden; padding: 6px 0; color: var(--strong); font-size: 16px; }
 .story-links { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; padding-top: 4px; }
 .story-links a { padding: 10px 0; }
 

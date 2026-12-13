@@ -22,6 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.story'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -62,23 +65,39 @@
 <p class="zh">表面相关多次波是在自由表面与地下界面之间多次反射后才被接收的波。它们与一次反射波相互重叠，会掩盖有效信号，并在偏移剖面中形成虚假同相轴。以 SRME 为代表的波动方程类方法效果可靠，但计算量大，而且通常需要准确的子波或地下模型先验。监督学习网络可以借助有标准答案的合成数据训练，但迁移到实际资料时效果往往下降，因为实际资料中并不存在不含多次波的标签。</p>
 
 <h2><span class="en">Our idea</span><span class="zh">方法思路</span></h2>
-<p class="en">We train the network on the observed data alone. A multidimensional convolution (MDC) of the recorded data with itself produces artificial multiples that sit at the same times and positions as the real ones, though with a different amplitude and wavelet. Following the Noisier2Noise idea, we add these artificial multiples, scaled by a factor α, to the raw data to build a noisier input, and the network learns to map it back to the raw data. The factor α is drawn at random from a small range chosen by comparing the amplitude of the artificial multiples with the multiples in the data.</p>
-<p class="zh">我们只用观测数据本身来训练网络。将记录数据与自身做一次多维卷积（MDC），就能得到人工多次波，它们与真实多次波的时间和空间位置一致，只是振幅和子波不同。借鉴 Noisier2Noise 的思路，我们把乘以缩放因子 α 的人工多次波加到原始数据上，构造出多次波更强的输入，让网络学习把它还原为原始数据。α 在一个小范围内随机取值，这个范围通过比较人工多次波与数据中多次波的振幅来确定。</p>
-<p class="en">Training runs in two stages. A warm-up stage gives the network a first sense of what the multiples look like. An iterative data refinement (IDR) stage then uses the network's own predictions as new labels, so the inputs and labels become cleaner from epoch to epoch. The MDC is computed only once before training, and the method needs neither a source wavelet nor a velocity model. We use a modified U-Net on purpose, to show that the approach does not depend on a special network design.</p>
-<p class="zh">训练分为两个阶段。预热阶段让网络初步认识多次波的特征；随后的迭代数据精化（IDR）阶段把网络自己的预测作为新的标签，使输入和标签随训练轮次逐步变得更干净。MDC 只需在训练前计算一次，整个方法既不需要子波，也不需要速度模型。我们有意采用改进的 U-Net 这种常规结构，以说明方法本身不依赖特殊的网络设计。</p>
+<p class="en">We train the network on the observed data alone. The first step is a multidimensional convolution (MDC) of the recorded data \(d_{\text{raw}}\), with direct arrivals removed, with itself:</p>
+<p class="zh">我们只用观测数据本身来训练网络。第一步是将去除直达波后的记录数据 \(d_{\text{raw}}\) 与自身做一次多维卷积（MDC）：</p>
+<div class="eq">\[ d_{\text{m}}(\mathbf{x}_{\mathrm{R}},\mathbf{x}_{\mathrm{S}}) = \int_{\Lambda_{\mathrm{R}}} d_{\text{raw}}(\mathbf{x}_{\mathrm{R}},\mathbf{x}'_{\mathrm{R}})\, d_{\text{raw}}(\mathbf{x}'_{\mathrm{R}},\mathbf{x}_{\mathrm{S}})\, d\mathbf{x}'_{\mathrm{R}} \]</div>
+<p class="en">Here \(\mathbf{x}_{\mathrm{S}}\) and \(\mathbf{x}_{\mathrm{R}}\) are the source and receiver positions, \(\mathbf{x}'_{\mathrm{R}}\) are virtual sources, and \(\Lambda_{\mathrm{R}}\) is the acquisition surface. The artificial multiples \(d_{\text{m}}\) sit at the same times and positions as the real ones, though with a different amplitude and wavelet, since the convolution adds an extra source signature.</p>
+<p class="zh">其中 \(\mathbf{x}_{\mathrm{S}}\) 和 \(\mathbf{x}_{\mathrm{R}}\) 分别为震源和检波点位置，\(\mathbf{x}'_{\mathrm{R}}\) 为虚拟震源，\(\Lambda_{\mathrm{R}}\) 为采集面。得到的人工多次波 \(d_{\text{m}}\) 与真实多次波的时间和空间位置一致，只是由于卷积多引入了一次子波，振幅和波形有所不同。</p>
+<p class="en">Following the Noisier2Noise idea, we add these artificial multiples, scaled by a factor \(\alpha\), to the data to build an input with stronger multiples, and train the network to map it back to the less contaminated data. Training runs in two stages. In the warm-up stage the label is the raw data. In the iterative data refinement (IDR) stage, the network's own prediction \(\hat{d}^{(k)}\) from the previous epoch becomes both the base of the new input and the new label:</p>
+<p class="zh">借鉴 Noisier2Noise 的思路，我们把乘以缩放因子 \(\alpha\) 的人工多次波加到数据上，构造出多次波更强的输入，让网络学习把它还原为多次波较弱的数据。训练分为两个阶段：预热阶段以原始数据作为标签；在迭代数据精化（IDR）阶段，网络在上一轮的预测 \(\hat{d}^{(k)}\) 既作为新输入的基础，也作为新的标签：</p>
+<div class="eq">\[ \begin{aligned} \text{Warm-up:}\quad & d_{\text{input}} = d_{\text{raw}} + \alpha\, d_{\text{m}} \\ \text{IDR:}\quad & d_{\text{input}}^{(k+1)} = \hat{d}^{(k)} + \alpha\, d_{\text{m}} \end{aligned} \]</div>
+<p class="en">As training goes on, the inputs and labels become cleaner from epoch to epoch, until the prediction is close to the multiple-free data and the network has learned to remove \(\alpha d_{\text{m}}\). The factor \(\alpha\) is drawn at random from a small range chosen by comparing the amplitude of \(\alpha d_{\text{m}}\) with the multiples in the data. The MDC is computed only once before training, and the method needs neither a source wavelet nor a velocity model. We use a modified U-Net on purpose, to show that the approach does not depend on a special network design.</p>
+<p class="zh">随着训练进行，输入和标签逐轮变得更干净，直到预测结果接近不含多次波的数据，网络也就学会了去除 \(\alpha d_{\text{m}}\)。\(\alpha\) 在一个小范围内随机取值，这个范围通过比较 \(\alpha d_{\text{m}}\) 与数据中多次波的振幅来确定。MDC 只需在训练前计算一次，整个方法既不需要子波，也不需要速度模型。我们有意采用改进的 U-Net 这种常规结构，以说明方法本身不依赖特殊的网络设计。</p>
 
 <h2><span class="en">Results</span><span class="zh">主要结果</span></h2>
-<p class="en">We tested the method on a layered model, the Otway model, and the Mobil AVO Viking Graben Line 12 marine field data. In each case it removed most of the surface-related multiple energy while keeping the primaries. On the field data, the image migrated from our processed gathers no longer shows a false reflection that has no match in the well impedance profile.</p>
-<p class="zh">我们在层状模型、Otway 模型以及 Mobil AVO Viking Graben Line 12 海洋实际资料上验证了该方法。三个算例中，方法都压制了大部分表面相关多次波能量，同时保留了一次反射波。在实际资料上，用处理后道集得到的偏移剖面中，一个在井阻抗曲线上没有对应层位的虚假反射被消除了。</p>
+<p class="en">We tested the method on a layered model, the Otway model, and the Mobil AVO Viking Graben Line 12 marine field data. In each case it removed most of the surface-related multiple energy while keeping the primaries.</p>
+<p class="zh">我们在层状模型、Otway 模型以及 Mobil AVO Viking Graben Line 12 海洋实际资料上验证了该方法。三个算例中，方法都压制了大部分表面相关多次波能量，同时保留了一次反射波。</p>
 
 <figure class="story-fig">
 <img src="../assets/news/ssl-mdc/field-gather.jpg" alt="Field shot gather before and after multiple suppression" loading="lazy">
 <figcaption><span class="en">Field data. (a) A preprocessed marine shot gather with direct arrivals removed. (b) Multiples generated by MDC, with scaled amplitude. (c) The network prediction. (d) The removed part, which lines up with the MDC multiples.</span><span class="zh">实际资料。(a) 预处理后并去除直达波的海洋炮集；(b) MDC 生成的多次波（振幅已缩放）；(c) 网络预测结果；(d) 被压制的部分，与 MDC 多次波位置一致。</span></figcaption>
 </figure>
 
+<p class="en">To check that the removed events are really multiples, we built a velocity model from the well logs and migrated both the preprocessed data with multiples and our multiple-suppressed data. The image from our result is free of several deep, nearly horizontal artifacts caused by surface-related multiples.</p>
+<p class="zh">为验证被去除的确实是多次波，我们根据测井资料建立速度模型，分别对含多次波的预处理数据和多次波压制后的数据进行偏移。压制后数据的成像结果中，若干由表面相关多次波引起的深层近水平假象消失了。</p>
+<figure class="story-fig narrow">
+<img src="../assets/news/ssl-mdc/field-migration.jpg" alt="Migrated field images before and after multiple suppression, with the well impedance profile" loading="lazy">
+<figcaption><span class="en">Migrated field images from (a) the preprocessed data with multiples and (b) our multiple-suppressed data. The red curve is the impedance profile from the well; the blue and orange boxes are zoomed below.</span><span class="zh">实际资料偏移结果：(a) 含多次波的预处理数据；(b) 多次波压制后的数据。红线为井阻抗曲线，蓝色和橙色方框的局部放大见下图。</span></figcaption>
+</figure>
 <figure class="story-fig">
-<img src="../assets/news/ssl-mdc/field-migration-zoom.jpg" alt="Zoomed migrated field image near the well before and after multiple suppression" loading="lazy">
-<figcaption><span class="en">Zoom of the migrated field image near the well, with the impedance profile in red. (a) From the original data, a false reflection appears (yellow arrow). (b) From our multiple-suppressed data, it is gone.</span><span class="zh">实际资料偏移剖面在井附近的局部放大，红线为井阻抗曲线。(a) 原始数据的偏移结果中出现虚假反射（黄色箭头）；(b) 多次波压制后的结果中该虚假反射消失。</span></figcaption>
+<img src="../assets/news/ssl-mdc/field-migration-zoom.jpg" alt="Zoom of the blue box: a false reflection is removed" loading="lazy">
+<figcaption><span class="en">Blue box. (a) In the original image, a false reflection appears (yellow arrow) where the impedance profile shows no layer. (b) After multiple suppression it is gone.</span><span class="zh">蓝色方框放大。(a) 原始数据的成像中出现一个虚假反射（黄色箭头），井阻抗曲线上没有对应层位；(b) 多次波压制后该虚假反射消失。</span></figcaption>
+</figure>
+<figure class="story-fig">
+<img src="../assets/news/ssl-mdc/field-migration-zoom-shallow.jpg" alt="Zoom of the orange box: high-resolution multiple-related events are removed" loading="lazy">
+<figcaption><span class="en">Orange box. (a) The original image contains high-resolution events that are absent in (b), consistent with multiples that travel in the shallow water layer with little attenuation.</span><span class="zh">橙色方框放大。(a) 原始数据成像中的一些高分辨率同相轴在 (b) 中消失，这与在浅水层中传播、衰减很小的多次波特征一致。</span></figcaption>
 </figure>
 
 <p class="en">We also compared the method with SRME using local least-squares adaptive subtraction (Local LS-SRME) on the layered model, with no wavelet given to either method. Local LS-SRME left visible residual multiples, while our method removed them across the whole gather. Training took about 10 minutes on one GPU, while Local LS-SRME took about 16 minutes on a 112-core CPU, and its cost grows with the number of shots.</p>
