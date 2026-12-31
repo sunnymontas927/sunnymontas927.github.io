@@ -9,6 +9,12 @@
 // You may use simple links in the text: <a href="https://...">link text</a>
 window.NEWS = [
   { date: "Dec 2026",
+    title: "Geophysics accepts our paper on physics-informed diffusion for elastic wave-mode separation",
+    title_zh: "基于物理约束扩散模型的弹性波场分离论文被 Geophysics 接收",
+    text: "Our paper <em>Physics-informed conditional diffusion model for generalizable elastic wave-mode separation</em>, with Xinru Mu and Tariq Alkhalifah, has been accepted for publication in Geophysics.",
+    text_zh: "我们与 Xinru Mu、Tariq Alkhalifah 合作的论文 <em>Physics-informed conditional diffusion model for generalizable elastic wave-mode separation</em> 已被 Geophysics 接收。",
+    page: "news/2026-picdm-geophysics.html" },
+  { date: "Dec 2026",
     title: "Self-supervised multiple suppression paper accepted in Geophysics",
     title_zh: "自监督表面相关多次波压制论文被 Geophysics 接收",
     text: "Our paper <em>Self-supervised seismic surface-related multiple suppression with multidimensional convolution</em>, with Ning Wang and Tariq Alkhalifah, has been accepted for publication in Geophysics.",
