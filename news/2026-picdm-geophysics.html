@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="基于物理约束扩散模型的弹性波场分离论文被 Geophysics 接收 | 程时俊">Geophysics accepts our paper on physics-informed diffusion for elastic wave-mode separation | Shijun Cheng</title>
+<meta name="description" content="Our paper Physics-informed conditional diffusion model for generalizable elastic wave-mode separation, by Shijun Cheng, Xinru Mu and Tariq Alkhalifah, has been accepted for publication in Geophysics.">
+<meta property="og:title" content="Geophysics accepts our paper on physics-informed diffusion for elastic wave-mode separation | Shijun Cheng">
+<meta property="og:description" content="Our paper Physics-informed conditional diffusion model for generalizable elastic wave-mode separation, by Shijun Cheng, Xinru Mu and Tariq Alkhalifah, has been accepted for publication in Geophysics.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+// Choose the language before the page is drawn: the saved choice, else the browser's language.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.story'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../css/style.css">
+<script data-goatcounter="https://sunnymontas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="../index.html">Shijun Cheng <span>程时俊</span></a>
+<div class="menu">
+<a href="../index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="../news.html" aria-current="page"><span class="en">News</span><span class="zh">动态</span></a>
+<a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+<a href="../publications.html"><span class="en">Publications</span><span class="zh">论文</span></a>
+<a href="../experience.html"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+<a href="../education.html"><span class="en">Education</span><span class="zh">教育背景</span></a>
+<a href="../service.html"><span class="en">Service</span><span class="zh">学术服务</span></a>
+<a href="../assets/Shijun_Cheng_CV.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+<button type="button" class="lang-btn" id="lang-btn" title="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+
+<article class="story">
+<a class="back" href="../news.html"><span class="en">← All news</span><span class="zh">← 全部动态</span></a>
+<div class="kicker cyan"><span class="en">DEC 2026 · PUBLICATION</span><span class="zh">2026.12 · 论文</span></div>
+<h1><span class="en">Geophysics accepts our paper on physics-informed diffusion for elastic wave-mode separation</span><span class="zh">基于物理约束扩散模型的弹性波场分离论文被 Geophysics 接收</span></h1>
+<div class="en story-meta">Geophysics · Accepted · KAUST DeepWave Consortium</div><div class="zh story-meta">Geophysics · 已接收 · KAUST DeepWave 联盟</div>
+
+<div class="story-body">
+<p class="en">I’m happy to share that <em>Geophysics</em> has accepted our paper on elastic wave-mode separation, a collaboration with Xinru Mu and Professor Tariq Alkhalifah at KAUST.</p>
+<p class="zh">很高兴与大家分享，我与 KAUST 的 Xinru Mu 和 Tariq Alkhalifah 教授合作完成的弹性波场分离论文已被 <em>Geophysics</em> 接收。</p>
+<blockquote>
+<div class="q-title">Physics-informed conditional diffusion model for generalizable elastic wave-mode separation</div>
+<div class="q-authors">Shijun Cheng, Xinru Mu, Tariq Alkhalifah</div>
+</blockquote><h2><span class="en">The problem</span><span class="zh">研究背景</span></h2>
+<p class="en">Elastic reverse time migration uses P and S waves to form separate images. Yet both modes can contribute to the horizontal and vertical components of a single snapshot. How can we separate them while preserving their amplitudes and polarization?</p>
+<p class="zh">在弹性逆时偏移中，我们希望分别利用纵波（P 波）和横波（S 波）成像。但在同一时刻的波场快照中，水平和垂直分量都可能包含两种波。如何把它们分开，同时保留各自的振幅和偏振方向，是弹性波成像中的一个关键问题。</p>
+<p class="en">We wanted to know whether a network trained on a fixed grid could separate waves in unfamiliar geological structures, even on a much larger grid.</p>
+<p class="zh">我们尤其关心一个问题。如果网络只在固定大小的模型上训练，遇到从未见过的地质构造，甚至更大的计算网格，还能准确分离波场吗？</p>
+<h2><span class="en">Our idea</span><span class="zh">方法思路</span></h2>
+<p class="en">Our physics-informed conditional diffusion model (PICDM) starts from random noise and progressively recovers both P-wave components, conditioned on the elastic snapshot and the P- and S-wave velocity models. Subtracting the recovered P wave from the input component by component gives the S wave.</p>
+<p class="zh">我们提出了物理约束条件扩散模型（PICDM）。给定弹性波场的水平和垂直分量，以及纵、横波速度模型，网络从随机噪声出发，逐步恢复 P 波的两个分量。将恢复的 P 波从原始弹性波场中逐分量减去，就得到 S 波。</p>
+<figure class="story-fig"><img src="../assets/news/picdm/fig1.png" alt="Forward diffusion adds noise to the P wave. Reverse diffusion uses the full wavefield and velocity models to recover it." loading="lazy"><figcaption><span class="en">Forward diffusion adds noise to the P wave. Reverse diffusion uses the full wavefield and velocity models to recover it.</span><span class="zh">条件扩散过程。正向过程逐步向 P 波加入噪声，反向过程利用全波场和速度模型逐步去噪。</span></figcaption></figure>
+<p class="en">We use the wave-mode decoupling equations twice. During training, the network learns to match a numerical reference while minimizing the equation residual. The weight γ balances the two losses.</p>
+<p class="zh">我们在训练和预测两个阶段都引入了波场解耦方程。训练时，网络既要拟合数值方法给出的参考波场，也要减小预测结果对解耦方程的残差。两项损失通过权重 γ 组合。</p>
+<div class="eq">\[ \mathcal L = \mathcal L_{\mathrm{data}} + \gamma\,\mathcal L_{\mathrm{phys}}. \]</div><p class="en">At inference time we have no reference solution, but we can still evaluate the residual. After each DDIM denoising step, we correct the wavefield along the negative gradient of the physical loss before continuing.</p>
+<p class="zh">预测时没有参考答案，但仍可以计算方程残差。因此，在 DDIM 采样的每一步，我们都沿物理损失的负梯度方向修正刚刚得到的波场，再进行下一步去噪。</p>
+<figure class="story-fig narrow"><img src="../assets/news/picdm/fig3.png" alt="Physical loss during DDIM sampling with (blue) and without (orange) physics guidance." loading="lazy"><figcaption><span class="en">Physical loss during DDIM sampling with (blue) and without (orange) physics guidance.</span><span class="zh">DDIM 采样过程中的物理损失。蓝线表示加入物理引导的结果，橙线表示未加入物理引导的结果。</span></figcaption></figure>
+<h2><span class="en">Results</span><span class="zh">主要结果</span></h2>
+<p class="en">We first tested PICDM on an Overthrust model similar to the training examples. Even where wavefronts overlap in the input, the predicted P wave reproduces the main arrivals in both components of the numerical reference.</p>
+<p class="zh">我们先在与训练数据构造相近的 Overthrust 模型上进行测试。对照数值解可以看到，即使原始波场中多个波前相互交叠，模型仍能恢复 P 波在两个方向上的主要波前。</p>
+<figure class="story-fig"><img src="../assets/news/picdm/fig7.png" alt="Overthrust test. The rows show horizontal and vertical components. Columns show velocity, input, numerical reference, PICDM prediction and residual." loading="lazy"><figcaption><span class="en">Overthrust test. The rows show horizontal and vertical components. Columns show velocity, input, numerical reference, PICDM prediction and residual.</span><span class="zh">Overthrust 模型。上下两行分别对应水平和垂直分量。从左至右依次为速度模型、原始波场、数值参考解、PICDM 预测及两者之差。</span></figcaption></figure>
+<p class="en">We then applied the network trained on 256 × 256 grids directly to a 300 × 640 Marmousi 2 model. Both the geology and grid size changed. At 1 s, the predicted P wave closely matches the numerical reference, with slight energy leakage near the lower boundary.</p>
+<p class="zh">接下来，我们把在 256 × 256 网格上训练的模型直接应用于 300 × 640 的 Marmousi 2 模型。这个算例同时改变了地质构造和网格大小。在 1 秒的快照中，预测的 P 波与数值解吻合较好，仅在模型底部边界附近可见少量能量泄漏。</p>
+<figure class="story-fig"><img src="../assets/news/picdm/fig11.png" alt="Larger Marmousi 2 test. Below the P- and S-wave velocity models are the input, reference, prediction and residual, with horizontal components on the left and vertical components on the right." loading="lazy"><figcaption><span class="en">Larger Marmousi 2 test. Below the P- and S-wave velocity models are the input, reference, prediction and residual, with horizontal components on the left and vertical components on the right.</span><span class="zh">大尺度 Marmousi 2 测试。首行为纵、横波速度模型。下方四行依次为原始波场、数值参考解、预测结果和残差，左右两列分别为水平和垂直分量。</span></figcaption></figure>
+<p class="en">We also reduced the training set from 150,000 to 15,000 snapshots. Across five tests covering SEAM Arid, Overthrust, Otway and two sizes of Marmousi 2, the mean squared errors remained on a similar scale.</p>
+<p class="zh">我们还将训练样本从 15 万个逐步减少到 1.5 万个。在 SEAM Arid、Overthrust、Otway 和两种尺寸的 Marmousi 2 共五组测试中，分离误差整体仍保持在相近量级。</p>
+<p class="en">The code, data and pretrained weights are publicly available. I thank Xinru Mu and Professor Tariq Alkhalifah for the collaboration, and the editors and reviewers for their thoughtful suggestions.</p>
+<p class="zh">论文代码、数据和预训练模型均已公开。感谢 Xinru Mu 和 Tariq Alkhalifah 教授，也感谢编辑和审稿人提出的宝贵意见。</p>
+<div class="story-links">
+<a href="../assets/papers/2026-physics-informed-conditional-diffusion.pdf"><span class="en">Paper (PDF)</span><span class="zh">论文 PDF</span></a>
+<a href="https://arxiv.org/abs/2506.23007" target="_blank" rel="noopener">arXiv</a>
+<a href="https://github.com/DeepWave-KAUST/DiffSeparation-pub" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a>
+<a href="https://doi.org/10.5281/zenodo.20737311" target="_blank" rel="noopener"><span class="en">Data and trained models</span><span class="zh">数据与训练模型</span></a>
+</div>
+</div>
+</article>
+<footer class="site-footer">
+<div class="who">
+<strong><span class="en">Shijun Cheng</span><span class="zh">程时俊</span></strong>
+<div><span class="en">Research Scientist, DeepWave Consortium</span><span class="zh">DeepWave 联盟 研究科学家</span></div>
+<div><span class="en">KAUST, Thuwal, Saudi Arabia</span><span class="zh">沙特阿拉伯 图瓦 阿卜杜拉国王科技大学</span></div>
+</div>
+<div class="links">
+<a href="mailto:sjcheng.academic@gmail.com">sjcheng.academic@gmail.com</a>
+<a href="https://github.com/sunnymontas927" target="_blank" rel="noopener">GitHub</a>
+<a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://www.linkedin.com/in/shijun-cheng-38598a291/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</footer>
+</div>
+<script src="../js/site.js"></script>
+</body>
+</html>
