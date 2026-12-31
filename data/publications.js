@@ -33,6 +33,7 @@ const GEO = "Geophysics", GJI = "Geophysical Journal International", GP = "Geoph
 
 window.JOURNALS = [
   // ---- 2026 ----
+  { y: 2026, a: [HT, SC + "*", "Xiangfang Zeng", WM], t: "Mean-teacher-guided iterative data refinement for self-supervised distributed acoustic sensing data denoising", v: "arXiv:2612.26420", s: "Preprint", link: "https://arxiv.org/abs/2612.26420", pdf: "https://arxiv.org/pdf/2612.26420", code: "https://github.com/RCCEG-APM/MTIDR-DAS" },
   { y: 2026, pdf: "2026-surface-related-multiple-suppression.pdf", a: [SC, "Ning Wang", TA], t: "Self-supervised seismic surface-related multiple suppression with multidimensional convolution", v: GEO, s: "Accepted", link: "https://arxiv.org/abs/2505.00419", code: "https://github.com/DeepWave-KAUST/SSL-Multiples-Attenuation-pub"},
   { y: 2026, pdf: "2026-physics-informed-conditional-diffusion.pdf", a: [SC, XM, TA], t: "Physics-informed conditional diffusion model for generalizable elastic wave-mode separation", v: GEO, s: "Accepted", link: "https://arxiv.org/abs/2506.23007", code: "https://github.com/DeepWave-KAUST/DiffSeparation-pub"},
   { y: 2026, pdf: "2026-depth-progressive-3d-velocity.pdf", a: [SC, RH, MT, TA], t: "Depth-progressive 3D seismic velocity model building via 2D generative diffusion models", v: "arXiv:2610.14812", s: "Under review in Geophysics", link: "https://arxiv.org/abs/2610.14812", code: "https://github.com/DeepWave-KAUST/DiffVMB3D-pub"},
