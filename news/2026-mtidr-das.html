@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-zh="预印本发布｜用平均教师模型改进 DAS 数据自监督去噪 | 程时俊">New preprint on self-supervised DAS denoising with MTIDR | Shijun Cheng</title>
-<meta name="description" content="We introduce MTIDR to suppress coupling noise in distributed acoustic sensing (DAS) records while preserving weak seismic signals, without requiring clean training labels.">
+<meta name="description" content="Can a network learn to remove noise without gradually erasing weak arrivals from its own training targets? We introduce MTIDR and test it on synthetic DAS data, a vertical seismic profile and records from Utah FORGE.">
 <meta property="og:title" content="New preprint on self-supervised DAS denoising with MTIDR">
-<meta property="og:description" content="We introduce MTIDR to suppress coupling noise in distributed acoustic sensing (DAS) records while preserving weak seismic signals, without requiring clean training labels.">
+<meta property="og:description" content="Can a network learn to remove noise without gradually erasing weak arrivals from its own training targets? We introduce MTIDR and test it on synthetic DAS data, a vertical seismic profile and records from Utah FORGE.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>
@@ -50,18 +50,92 @@
 <article class="story">
 <a class="back" href="../news.html"><span class="en">← All news</span><span class="zh">← 全部动态</span></a>
 <div class="kicker cyan"><span class="en">DEC 2026 · PREPRINT</span><span class="zh">2026.12 · 预印本</span></div>
-<h1><span class="en">New preprint on self-supervised DAS denoising with MTIDR</span><span class="zh">预印本发布｜用平均教师模型改进 DAS 数据自监督去噪</span></h1><div class="story-body"><p><span class="en">Huanhuan Tang, Xiangfang Zeng, Weijian Mao and I have posted a new preprint on arXiv. I am the corresponding author.</span><span class="zh">我与 Huanhuan Tang、Xiangfang Zeng 和 Weijian Mao 合作的论文已在 arXiv 发布，我担任通讯作者。</span></p>
-<blockquote><div class="q-title">Mean-teacher-guided iterative data refinement for self-supervised distributed acoustic sensing data denoising</div><div class="q-authors">Huanhuan Tang, Shijun Cheng*, Xiangfang Zeng, Weijian Mao</div></blockquote><p><span class="en">How can we remove strong coupling noise without losing weak seismic arrivals? Clean DAS records are rarely available for training. Iterative data refinement (IDR) uses a teacher network to generate training targets from noisy records. Copying the student network at the end of each epoch can pass its errors on to the next round.</span><span class="zh">如何去掉强耦合噪声，又不把微弱的地震信号一起滤掉？实际采集中很难获得干净的 DAS 记录作为训练标签。迭代数据精炼（IDR）用教师网络从含噪记录中生成伪标签，但每轮训练结束时直接复制学生网络的权重，可能将误差带入下一轮。</span></p>
-<p><span class="en">Our method, MTIDR, updates the teacher at every training step using an exponential moving average of student weights. The teacher follows the student closely early on, then gives more weight to past estimates as training progresses. This stabilizes the targets without adding trainable parameters.</span><span class="zh">我们提出的 MTIDR 在每一步训练中都用学生网络权重的指数移动平均值更新教师网络。预热阶段，教师紧跟学生的变化。进入精炼阶段后，历史权重所占的比重逐渐增加，使伪标签更稳定，整个过程无需增加可训练参数。</span></p>
-<figure class="story-fig"><img src="../assets/news/mtidr/fig1.png" alt="IDR copies the student once per epoch (a). MTIDR updates the teacher at every step using an exponential moving average (b)."><figcaption><span class="en">Figure 1. IDR copies the student once per epoch (a). MTIDR updates the teacher at every step using an exponential moving average (b).</span><span class="zh">论文图 1｜IDR 每轮复制一次学生网络权重（a），MTIDR 在每一步用指数移动平均更新教师网络（b）。</span></figcaption></figure>
-<h2><span class="en">Synthetic data</span><span class="zh">合成数据测试</span></h2><p><span class="en">With both random and coupling noise, the input signal-to-noise ratio was 8.93 dB. IDR raised it to 30.15 dB and MTIDR to 32.08 dB.</span><span class="zh">同时加入随机噪声和耦合噪声后，输入数据的信噪比为 8.93 dB。经 IDR 和 MTIDR 去噪后，信噪比分别达到 30.15 dB 和 32.08 dB。</span></p><figure class="story-fig"><img src="../assets/news/mtidr/fig4.jpg" alt="The top row shows the noisy input, IDR and MTIDR. The bottom row shows the clean reference and the two errors. Red arrows indicate residual coupling noise."><figcaption><span class="en">Figure 4. The top row shows the noisy input, IDR and MTIDR. The bottom row shows the clean reference and the two errors. Red arrows indicate residual coupling noise.</span><span class="zh">论文图 4｜上排从左到右为含噪数据、IDR 和 MTIDR 去噪结果，下排为干净数据和两种方法的误差。红箭头标出残留的耦合噪声。</span></figcaption></figure>
-<h2><span class="en">Field DAS-VSP results</span><span class="zh">DAS-VSP 实测数据去噪结果</span></h2>
-<p><span class="en">Both methods suppressed random noise and ringing caused by poor coupling. The weak reflections in the red box and green ellipse stand out more clearly in the MTIDR result, with stronger amplitudes and better lateral continuity.</span><span class="zh">两种方法都能抑制随机噪声和耦合不良引起的振铃。对比图 7（b）和（c）可以看到，在红框和绿色椭圆内，MTIDR 保留的弱反射振幅更强，同相轴的横向连续性也更好。</span></p>
-<p><span class="en">The window-based signal-to-noise ratio rose from 1.76 dB in the original record to 7.89 dB with IDR and 14.39 dB with MTIDR, a <strong>6.50 dB gain over IDR</strong>.</span><span class="zh">按图中红框和蓝框选取信号窗和噪声窗，原始记录的窗口信噪比为 1.76 dB，IDR 去噪后为 7.89 dB，MTIDR 去噪后为 14.39 dB，<strong>比 IDR 高出 6.50 dB</strong>。</span></p>
-<figure class="story-fig"><img src="../assets/news/mtidr/fig7.jpg" alt="DAS-VSP field record, IDR and MTIDR results and removed noise"><figcaption><span class="en">Figure 7. Field DAS-VSP data. The top row shows (a) the original record and the results of (b) IDR and (c) MTIDR. The bottom row shows the components removed by (d) IDR and (e) MTIDR.</span><span class="zh">论文图 7｜DAS-VSP 实测记录。上排依次为（a）原始记录、（b）IDR 和（c）MTIDR 去噪结果。下排为（d）IDR 和（e）MTIDR 滤除的成分。</span></figcaption></figure>
-<h2><span class="en">Weak signals at Utah FORGE</span><span class="zh">Utah FORGE 弱信号测试</span></h2>
+<h1><span class="en">New preprint on self-supervised DAS denoising with MTIDR</span><span class="zh">预印本发布｜用平均教师模型改进 DAS 数据自监督去噪</span></h1>
+<div class="story-meta">arXiv:2612.26420 · MTIDR</div>
+<div class="story-body">
+<p class="en">I’m happy to share our new preprint on self-supervised denoising of distributed acoustic sensing (DAS) data. This is joint work with Huanhuan Tang, Xiangfang Zeng and Weijian Mao. Huanhuan is the first author, and I am the corresponding author.</p>
+<p class="zh">很高兴与大家分享我与 Huanhuan Tang、Xiangfang Zeng 和 Weijian Mao 合作完成的新工作。我们关于分布式光纤声波传感（DAS）数据自监督去噪的预印本已在 arXiv 发布。这项工作由 Huanhuan Tang 担任第一作者，我担任通讯作者。</p>
 
-<figure class="story-fig"><img src="../assets/news/mtidr/fig14.jpg" alt="Weak arrivals at Utah FORGE. Panels (b, c) show the IDR and MTIDR results and (d, e) show what each method removed. Red and blue boxes mark signal and noise windows."><figcaption><span class="en">Figure 14. Weak arrivals at Utah FORGE. Panels (b, c) show the IDR and MTIDR results and (d, e) show what each method removed. Red and blue boxes mark signal and noise windows.</span><span class="zh">论文图 14｜Utah FORGE 弱信号记录。（b、c）为 IDR 和 MTIDR 去噪结果，（d、e）为两种方法滤除的成分。红框和蓝框分别标出信号窗和噪声窗。</span></figcaption></figure>
+<blockquote><div class="q-title">Mean-teacher-guided iterative data refinement for self-supervised distributed acoustic sensing data denoising</div><div class="q-authors">Huanhuan Tang, Shijun Cheng*, Xiangfang Zeng, Weijian Mao</div><span class="en">* Corresponding author</span><span class="zh">* 通讯作者</span></blockquote>
+
+<h2><span class="en">What can we learn from a noisy record?</span><span class="zh">没有干净记录，网络向谁学习？</span></h2>
+
+<p class="en">Poor coupling between an optical fiber and its surroundings can make individual traces ring. Where that ringing overlaps a weak reflection, removing one can attenuate the other. In the field, we rarely have a second, noise-free recording of the same event to show a network what to keep.</p>
+<p class="zh">当光纤与周围介质耦合不佳时，某些地震道上会出现持续的振荡。它们叠加在微弱的反射波上，去噪时很容易把两者一起削弱。对于实际地震资料，我们很难在完全相同的条件下再采集一份没有噪声的记录，作为网络学习的目标。</p>
+
+<p class="en">Iterative data refinement (IDR) starts with a task we can construct ourselves. We sample noise before the first arrivals or extract it by empirical mode decomposition, then add it to the recorded data. During warm-up, the network learns to recover the original record from this noisier input. During refinement, a teacher network denoises the record to produce a provisional target, or pseudo-label. We add noise to that target and train a student network to recover it.</p>
+<p class="zh">迭代数据精炼（IDR）从一个简单的训练任务开始。我们从初至波到达前的记录中截取噪声，或用经验模态分解提取噪声，再把它叠加到原始记录上。预热阶段，网络学习从这份噪声更强的输入恢复原始记录。进入精炼阶段后，教师网络先对原始记录去噪，得到暂时的训练目标，也就是伪标签。我们再给伪标签加噪，让学生网络学习恢复它。</p>
+
+<p class="en">At the end of each epoch, IDR copies the student’s weights to the teacher. Suppose the student happens to attenuate a weak reflection at that point. The reflection can then be weaker in the next training target as well. A single error can influence many subsequent rounds of training.</p>
+<p class="zh">问题出在下一轮。IDR 在每轮训练结束时，把学生网络的参数完整复制给教师。如果学生恰好在这一轮削弱了一段弱反射，下一轮的训练目标中，这段反射也会变弱。随着训练反复进行，一次预测误差就可能影响后面许多轮的学习。</p>
+
+<h2><span class="en">A teacher that averages over time</span><span class="zh">让教师记住多个训练时刻的结果</span></h2>
+
+<p class="en">Our mean-teacher-guided iterative data refinement method (MTIDR) keeps both training stages. We change how the teacher learns from the student and how it supervises the student in return. After each student update, the teacher blends its previous weights with the new student weights.</p>
+<p class="zh">我们保留了 IDR 的两个训练阶段，改变了教师更新参数和指导学生的方式。每当学生完成一次参数更新，教师就把这次的学生参数与自身原有参数做一次加权平均。这个方法称为平均教师引导的迭代数据精炼（MTIDR）。</p>
+
+<div class="eq">\[ \theta'_{t} = \beta_{t}\,\theta'_{t-1} + (1 - \beta_{t})\,\theta_{t} \]</div>
+
+<p class="en">Here \(\theta\) and \(\theta'\) denote the student and teacher weights. Early in warm-up, the student changes rapidly and we want the teacher to keep up. We gradually increase \(\beta\) to average over a longer history. In the synthetic tests, \(\beta\) rises from 0.99 to 0.999 during warm-up and stays there during refinement. A fluctuation in any one update then has less influence on the next target.</p>
+<p class="zh">这里 \(\theta\) 和 \(\theta'\) 分别表示学生和教师的参数。预热初期，学生进步很快，我们让教师及时跟上。随后逐渐增大 \(\beta\)，延长平均所覆盖的时间。在合成数据实验中，\(\beta\) 从 0.99 增至 0.999，进入精炼阶段后保持不变。这样，某一次更新产生的波动对伪标签的影响就小得多。</p>
+
+<p class="en">The extra branch in Figure 1(b) gives the student a second task. We corrupt the same pseudo-label with two independent noise samples. The student sees one version and the teacher sees the other. The student learns both to recover the pseudo-label and to agree with the teacher despite the difference in noise. We give this consistency term more weight as refinement progresses. At inference we use the teacher to denoise the original record.</p>
+<p class="zh">图 1（b）中还有一条新增的支路。我们给同一份伪标签分别叠加两份独立抽取的噪声，一份送给学生，另一份送给教师。学生既要恢复伪标签，也要在噪声不同的情况下给出与教师相近的结果。随着教师逐渐稳定，我们再逐步提高这项一致性约束的权重。训练结束后，用教师网络处理原始记录。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/mtidr/fig1.png" alt="IDR and MTIDR teacher updates and the two noisy inputs" loading="lazy">
+<figcaption><span class="en">Figure 1. The orange arrows show how the student updates the teacher. IDR (a) copies weights once per epoch. MTIDR (b) updates the moving average at every step. Both teacher blocks in (b) share the same weights.</span><span class="zh">图 1｜橙色箭头表示学生如何更新教师。（a）IDR 每轮复制一次参数。（b）MTIDR 每个训练步都更新滑动平均。下方两条支路中的教师共享同一组参数。</span></figcaption>
+</figure>
+
+<h2><span class="en">When should training stop?</span><span class="zh">训练到哪一轮可以停？</span></h2>
+
+<p class="en">On synthetic data we know the clean signal and can check how well the network is doing throughout training. On field data we lack that guide for choosing a stopping point. To see how much the result depends on when we stop, we evaluated both methods every 20 epochs on synthetic records with random and coupling noise.</p>
+<p class="zh">在合成数据上，我们知道真实信号，可以逐轮检查去噪效果。实际资料没有这个参照，因此训练结束时能否稳定地保留有效信号就很重要。我们在同时含有随机噪声和耦合噪声的合成记录上，每隔 20 轮评估一次。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/mtidr/fig06.png" alt="Signal-to-noise ratio and mean absolute error over 500 training epochs" loading="lazy">
+<figcaption><span class="en">Figure 6. Solid lines show signal-to-noise ratio (SNR) and dashed lines show mean absolute error. After refinement begins at epoch 100, IDR (blue) improves faster at first but fluctuates. MTIDR (red) overtakes it in SNR around epoch 240 and gradually levels off.</span><span class="zh">图 6｜实线为信噪比，虚线为平均绝对误差。第 100 轮开始精炼后，IDR（蓝色）起初改善更快，随后上下波动。MTIDR（红色）的信噪比在约第 240 轮超过 IDR，之后逐渐趋稳。</span></figcaption>
+</figure>
+
+<p class="en">The error sections tell us what the SNR alone cannot. In Figure 4(e), a coherent event follows the first arrivals. IDR has removed some of that signal along with the noise. This imprint is weaker in the MTIDR error section. The input SNR was 8.93 dB and reached 30.15 dB with IDR and 32.08 dB with MTIDR.</p>
+<p class="zh">再看去噪结果与真实记录之间的差值。图 4（e）中仍能沿初至波的方向追踪到连续的能量，说明 IDR 去掉了一部分有效信号。MTIDR 的误差剖面中，这一特征明显减弱。输入信噪比为 8.93 dB，IDR 和 MTIDR 去噪后分别达到 30.15 和 32.08 dB。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/mtidr/fig4.jpg" alt="Synthetic DAS results with random and coupling noise" loading="lazy">
+<figcaption><span class="en">Figure 4. Top row, from left to right, noisy input, IDR and MTIDR. The lower row shows the clean record and the two errors. Red arrows mark residual noise.</span><span class="zh">图 4｜上排从左到右为含噪记录、IDR 和 MTIDR 结果。下排为干净记录及两种方法的误差。红色箭头标出了残留噪声。</span></figcaption>
+</figure>
+
+<h2><span class="en">Do weak arrivals survive on field records?</span><span class="zh">实测记录里，弱信号保住了吗？</span></h2>
+
+<p class="en">On field data, we subtract the denoised result from the input and look for coherent arrivals in what was removed. We also estimate a window-based SNR from the ratio of root-mean-square amplitudes in fixed signal and noise windows. The value depends on window placement, so we use it to compare methods on the same record.</p>
+<p class="zh">对于实际资料，我们除了看去噪后的剖面，还把它从原始记录中减去，检查被去掉的成分里有没有连续的同相轴。定量比较时，我们在同一炮记录上固定信号窗和噪声窗，用两窗内振幅的均方根之比估计窗口信噪比。这个数值随选窗位置变化，适合比较同一记录上的不同方法。</p>
+
+<p class="en">On the DAS vertical seismic profile (VSP), both methods suppress ringing on several traces. The distinction is in the red rectangle and green ellipse. Weak reflections can be followed across more traces after MTIDR. The window-based SNR was 1.76 dB for the input, 7.89 dB for IDR and 14.39 dB for MTIDR.</p>
+<p class="zh">在 DAS 垂直地震剖面（VSP）记录中，两种方法都压制了几道明显的振铃。差别出现在红框和绿色椭圆内。沿着弱反射同相轴横向追踪，MTIDR 结果中能辨认出更连续的波形。原始记录、IDR 和 MTIDR 的窗口信噪比分别为 1.76、7.89 和 14.39 dB。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/mtidr/fig7.jpg" alt="DAS VSP field data with signal and noise windows" loading="lazy">
+<figcaption><span class="en">Figure 7. Original DAS VSP record (a), results from IDR (b) and MTIDR (c), and the corresponding removed components (d, e). Red and blue rectangles mark the signal and noise windows.</span><span class="zh">图 7｜（a）原始记录，（b）IDR 和（c）MTIDR 去噪结果，（d）和（e）为两种方法分别去掉的成分。红框和蓝框分别是信号窗和噪声窗。</span></figcaption>
+</figure>
+
+<p class="en">At the Utah FORGE geothermal site, we selected two records with similar noise but very different signal strengths. We trained on the stronger record and fine-tuned on the weaker one. In the latter, continuous arrivals are barely visible before processing. Both methods recover weak events, but horizontal noise persists in the IDR result.</p>
+<p class="zh">在 Utah FORGE 地热试验场，我们选取了信号强弱不同的两份记录。两者噪声特征相近，因此先用强信号记录训练，再用弱信号记录微调。后一份记录中，原本几乎看不出连续的地震波。两种方法都恢复了部分弱信号，但 IDR 结果中仍有横向延伸的噪声。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/mtidr/fig14.jpg" alt="Weak Utah FORGE arrivals and horizontal noise" loading="lazy">
+<figcaption><span class="en">Figure 14. Weak arrivals at Utah FORGE. Red arrows point to horizontal noise in (b). Using the same windows, we measured \(-2.34\) dB for the input, 6.28 dB for IDR and 19.42 dB for MTIDR.</span><span class="zh">图 14｜Utah FORGE 弱信号记录。红色箭头指示（b）中残留的横向噪声。在相同选窗下，原始记录、IDR 和 MTIDR 的窗口信噪比分别为 \(-2.34\)、6.28 和 19.42 dB。</span></figcaption>
+</figure>
+
+<figure class="story-fig">
+<img src="../assets/news/mtidr/fig15.png" alt="Enlarged noise and signal windows from Utah FORGE" loading="lazy">
+<figcaption><span class="en">Figure 15. Enlargements of the noise window (top) and signal window (bottom). Compare columns two and three. MTIDR leaves fewer streaks in the noise window and more continuous dipping arrivals in the signal window. The final two columns show what each method removed.</span><span class="zh">图 15｜放大图 14 中的蓝框（上排）和红框（下排）。对比第二、三列，MTIDR 在噪声窗内留下的条纹更少，信号窗内倾斜的同相轴也更连贯。最后两列是各自去掉的成分。</span></figcaption>
+</figure>
+
+<p class="en">One practical requirement remains. The noise samples used for training need to represent the interference in the record. If the samples miss a source such as harmonics from nearby machinery, that interference can survive denoising.</p>
+<p class="zh">这项方法仍有一个实际前提：训练用的噪声样本要能代表记录中的噪声。如果采样时没有覆盖某种干扰，例如附近机械产生的谐波，网络就可能把它保留下来。</p>
+
+<p class="en">We have released the training and inference code for both IDR and MTIDR. The Zenodo archive includes data and pretrained models for the synthetic and Utah FORGE examples. The DAS VSP records and their trained models remain confidential.</p>
+<p class="zh">我们公开了 IDR 和 MTIDR 的训练与预测代码。Zenodo 提供合成算例和 Utah FORGE 算例的数据及预训练模型。受保密限制，DAS-VSP 实测资料及相应的预训练模型未公开。</p>
 <div class="story-links"><a href="https://arxiv.org/abs/2612.26420">arXiv:2612.26420</a><a href="https://arxiv.org/pdf/2612.26420">PDF</a><a href="https://github.com/RCCEG-APM/MTIDR-DAS"><span class="en">Code</span><span class="zh">代码</span></a><a href="https://doi.org/10.5281/zenodo.25052925"><span class="en">Data and models</span><span class="zh">数据与模型</span></a></div></div>
 </article>
 <footer class="site-footer">

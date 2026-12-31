@@ -87,8 +87,8 @@
 <p class="en">After 50 FWI iterations, we keep the inverted velocities above the red dashed line in Figure 2. Starting from random noise, we run a full DDIM reverse sampling sequence conditioned on the window just above the line. The first generated window conditions the second, and so on down to the bottom. We average 50 realizations and blend overlapping windows to obtain the starting model for the next stage of FWI.</p>
 <p class="zh">每完成 50 次 FWI 迭代，我们保留图 2 中红色虚线以上的反演结果。以紧贴虚线上方的速度窗口为条件，从随机噪声出发，经过完整的 DDIM 反向采样生成第一个窗口，再用它生成下一个窗口，直到模型底部。我们对 50 次生成结果取平均，将重叠部分加权融合，用得到的速度模型开始下一阶段的 FWI。</p>
 
-<p class="en">Depth enters twice. Within a stage, the window moves down as we generate the model. Between stages, we move the trust depth <i>D</i><sub>j</sub> down by a fixed increment. A layer that we regenerated at one stage can therefore become part of the FWI estimate we keep at the next.</p>
-<p class="zh">这里有两个沿深度推进的过程。一个发生在同一阶段内，生成窗口从上向下滑动。另一个发生在不同阶段之间，可信深度 <i>D</i><sub>j</sub> 按预设步长逐渐加深。前一阶段需要重新生成的区域，到了下一阶段就可能已经纳入保留的反演结果。</p>
+<p class="en">Depth enters twice. Within a stage, the window moves down as we generate the model. Between stages, we move the trust depth \(D_j\) down by a fixed increment. A layer that we regenerated at one stage can therefore become part of the FWI estimate we keep at the next.</p>
+<p class="zh">这里有两个沿深度推进的过程。一个发生在同一阶段内，生成窗口从上向下滑动。另一个发生在不同阶段之间，可信深度 \(D_j\) 按预设步长逐渐加深。前一阶段需要重新生成的区域，到了下一阶段就可能已经纳入保留的反演结果。</p>
 
 <figure class="story-fig">
 <img src="../assets/news/dpdifffwi/strategy1.png" alt="Stage-wise FWI with a growing trust depth and sequential DDIM sampling" loading="lazy">
@@ -97,19 +97,19 @@
 
 <h2><span class="en">Strategy 2 · A single reverse step per window</span><span class="zh">策略二：逐窗单步校正</span></h2>
 
-<p class="en">Full regeneration also replaces any useful information FWI has recovered at depth. Our second strategy gives the network access to that information. Each pass starts with the top 32 rows of the latest FWI model. As the window moves down, the network takes the FWI estimate at that location as <i>x</i><sub>t</sub>, with no added noise. We use the last ten low-noise steps of the diffusion schedule, one per block of 50 FWI iterations. Each window requires just one network evaluation per pass.</p>
-<p class="zh">如果 FWI 已经恢复了部分深部构造，完整重建也会把这些信息一并替换掉。第二种策略给网络保留了使用这些信息的机会。每轮都取最新反演结果顶部 32 个网格点厚的窗口作为起始条件。窗口向下滑动时，网络直接读入该位置的 FWI 结果 <i>x</i><sub>t</sub>，无需额外加噪。我们选用扩散过程末尾的 10 个低噪声时间步，每隔 50 次 FWI 迭代使用其中一步，每个窗口只需运行一次网络。</p>
+<p class="en">Full regeneration also replaces any useful information FWI has recovered at depth. Our second strategy gives the network access to that information. Each pass starts with the top 32 rows of the latest FWI model. As the window moves down, the network takes the FWI estimate at that location as \(\mathbf{x}_t\), with no added noise. We use the last ten low-noise steps of the diffusion schedule, one per block of 50 FWI iterations. Each window requires just one network evaluation per pass.</p>
+<p class="zh">如果 FWI 已经恢复了部分深部构造，完整重建也会把这些信息一并替换掉。第二种策略给网络保留了使用这些信息的机会。每轮都取最新反演结果顶部 32 个网格点厚的窗口作为起始条件。窗口向下滑动时，网络直接读入该位置的 FWI 结果 \(\mathbf{x}_t\)，无需额外加噪。我们选用扩散过程末尾的 10 个低噪声时间步，每隔 50 次 FWI 迭代使用其中一步，每个窗口只需运行一次网络。</p>
 
-<p class="en">The network’s clean prediction x̂<sub>0</sub> has two uses in Figure 3. Following the arrow to the right, we blend it into the velocity model for the next block of FWI. Following the lower path, we combine it with the current input to compute the reverse-transition mean <i>μ</i><sub>ℓ</sub>. This mean conditions the next window down.</p>
-<p class="zh">图 3 中，网络预测的去噪结果 x̂<sub>0</sub> 有两个用途。向右的箭头表示将它加权写回速度模型，供下一轮 FWI 使用。沿下方回路，我们用它和当前窗口的输入计算反向转移均值 <i>μ</i><sub>ℓ</sub>，再把这个均值作为条件传给下一个窗口。</p>
+<p class="en">The network’s clean prediction \(\hat{\mathbf{x}}_0\) has two uses in Figure 3. Following the arrow to the right, we blend it into the velocity model for the next block of FWI. Following the lower path, we combine it with the current input to compute the reverse-transition mean \(\boldsymbol{\mu}_{\ell}\). This mean conditions the next window down.</p>
+<p class="zh">图 3 中，网络预测的去噪结果 \(\hat{\mathbf{x}}_0\) 有两个用途。向右的箭头表示将它加权写回速度模型，供下一轮 FWI 使用。沿下方回路，我们用它和当前窗口的输入计算反向转移均值 \(\boldsymbol{\mu}_{\ell}\)，再把这个均值作为条件传给下一个窗口。</p>
 
 <figure class="story-fig">
 <img src="../assets/news/dpdifffwi/strategy2.png" alt="U-Net output paths for updating the velocity model and conditioning the next window" loading="lazy">
 <figcaption><span class="en">Figure 3. At each new depth the green input comes from the FWI model at that location. The orange input carries information from the preceding window.</span><span class="zh">图 3｜每向下移动一次，绿色输入框从 FWI 模型中读取新的窗口，橙色输入框接收上一窗口传来的条件。</span></figcaption>
 </figure>
 
-<p class="en">Why not write the mean back as well? The mean removes only the fraction of noise prescribed for a step from <i>t</i> to <i>t</i> − 1. FWI artifacts need not follow that schedule. On Overthrust, changing only what we wrote back, from the mean to the clean prediction, reduced the mean absolute velocity error from 176.18 to 127.10 m/s.</p>
-<p class="zh">为什么不把这个均值也写回模型？反向转移均值只去除扩散时间步从 <i>t</i> 到 <i>t</i> − 1 所对应的那部分噪声，而 FWI 伪影并不遵循这套加噪过程。我们在 Overthrust 模型上只改变写回量，直接写入去噪预测后，速度平均绝对误差从 176.18 m/s 降至 127.10 m/s。</p>
+<p class="en">Why not write the mean back as well? The mean removes only the fraction of noise prescribed for a step from \(t\) to \(t-1\). FWI artifacts need not follow that schedule. On Overthrust, changing only what we wrote back, from the mean to the clean prediction, reduced the mean absolute velocity error from 176.18 to 127.10 m/s.</p>
+<p class="zh">为什么不把这个均值也写回模型？反向转移均值只去除扩散时间步从 \(t\) 到 \(t-1\) 所对应的那部分噪声，而 FWI 伪影并不遵循这套加噪过程。我们在 Overthrust 模型上只改变写回量，直接写入去噪预测后，速度平均绝对误差从 176.18 m/s 降至 127.10 m/s。</p>
 
 <figure class="story-fig">
 <img src="../assets/news/dpdifffwi/fig7.png" alt="Overthrust comparison of clean prediction and reverse-transition mean" loading="lazy">
