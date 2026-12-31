@@ -8,6 +8,7 @@
 //   page:     a page with the full story, e.g. "news/2026-image-best-oral-award.html" (optional)
 // You may use simple links in the text: <a href="https://...">link text</a>
 window.NEWS = [
+  {"date": "Dec 2026", "title": "New preprint on depth-progressive diffusion regularization for full-waveform inversion", "title_zh": "预印本发布｜全波形反演中的深度递进式扩散正则化", "text": "In our new preprint, Tariq Alkhalifah and I explore how to introduce a diffusion prior as full-waveform inversion converges from shallow to deep. We test how strongly to apply that prior when the geology differs from the training examples.", "text_zh": "我与 Tariq Alkhalifah 教授在新预印本中提出 DPDiffFWI，让扩散正则化顺应全波形反演由浅入深的收敛过程。我们还考察了当目标构造与训练样本差异较大时，先验约束的强弱如何影响反演结果。", "page": "news/2026-dpdifffwi.html"},
   {"date": "Dec 2026", "title": "New preprint on self-supervised DAS denoising with MTIDR", "title_zh": "预印本发布｜用平均教师模型改进 DAS 数据自监督去噪", "text": "We introduce MTIDR to suppress coupling noise in distributed acoustic sensing (DAS) records while preserving weak seismic signals, without requiring clean training labels.", "text_zh": "我们提出 MTIDR 方法，无需干净数据作为训练标签，就能抑制分布式光纤声波传感（DAS）记录中的耦合噪声，同时保留微弱地震信号。", "page": "news/2026-mtidr-das.html"},
   { date: "Dec 2026",
     title: "Geophysics accepts our paper on physics-informed diffusion for elastic wave-mode separation",

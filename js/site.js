@@ -84,7 +84,7 @@
   function zhStatus(s) {
     var m = /^Under review in (.+)$/i.exec(s);
     if (m) return esc(m[1]) + " 审稿中";
-    var map = { "accepted": "已接收", "under review": "审稿中", "in press": "印刷中", "published": "已发表", "submitted": "已投稿" };
+    var map = { "preprint": "预印本", "accepted": "已接收", "under review": "审稿中", "in press": "印刷中", "published": "已发表", "submitted": "已投稿" };
     return map[s.toLowerCase()] || esc(s);
   }
 
@@ -114,12 +114,17 @@
         if (p.s) venue += '<span class="status">' + both(esc(p.s), zhStatus(p.s)) + "</span>";
         li.appendChild(el("div", "venue", venue));
 
-        if (p.link || p.code || p.pdf) {
+        if (p.link || p.code || p.pdf || p.news) {
           var links = el("div", "pub-links");
           // A bare file name such as "gno.pdf" points into assets/papers/
           if (p.pdf) links.appendChild(extLink(/[\/:]/.test(p.pdf) ? p.pdf : "assets/papers/" + p.pdf, "PDF"));
           if (p.link) links.appendChild(extLink(p.link, both("Paper", "论文")));
           if (p.code) links.appendChild(extLink(p.code, both("Code", "代码")));
+          if (p.news) {
+            var story = el("a", null, both("Research summary", "研究解读"));
+            story.href = p.news;
+            links.appendChild(story);
+          }
           li.appendChild(links);
         }
         list.appendChild(li);

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="预印本发布｜全波形反演中的深度递进式扩散正则化 | 程时俊">New preprint on depth-progressive diffusion regularization for full-waveform inversion | Shijun Cheng</title>
+<meta name="description" content="In our new preprint, Tariq Alkhalifah and I explore how to introduce a diffusion prior as full-waveform inversion converges from shallow to deep. We test how strongly to apply that prior when the geology differs from the training examples.">
+<meta property="og:title" content="New preprint on depth-progressive diffusion regularization for full-waveform inversion">
+<meta property="og:description" content="In our new preprint, Tariq Alkhalifah and I explore how to introduce a diffusion prior as full-waveform inversion converges from shallow to deep. We test how strongly to apply that prior when the geology differs from the training examples.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+// Choose the language before the page is drawn: the saved choice, else the browser's language.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.story'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../css/style.css">
+<script data-goatcounter="https://sunnymontas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="../index.html">Shijun Cheng <span>程时俊</span></a>
+<div class="menu">
+<a href="../index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="../news.html" aria-current="page"><span class="en">News</span><span class="zh">动态</span></a>
+<a href="../research.html"><span class="en">Research</span><span class="zh">研究</span></a>
+<a href="../publications.html"><span class="en">Publications</span><span class="zh">论文</span></a>
+<a href="../experience.html"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+<a href="../education.html"><span class="en">Education</span><span class="zh">教育背景</span></a>
+<a href="../service.html"><span class="en">Service</span><span class="zh">学术服务</span></a>
+<a href="../assets/Shijun_Cheng_CV.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+<button type="button" class="lang-btn" id="lang-btn" title="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+
+<article class="story">
+<a class="back" href="../news.html"><span class="en">← All news</span><span class="zh">← 全部动态</span></a>
+<div class="kicker cyan"><span class="en">DEC 2026 · PREPRINT</span><span class="zh">2026.12 · 预印本</span></div>
+<h1><span class="en">New preprint on depth-progressive diffusion regularization for full-waveform inversion</span><span class="zh">预印本发布｜全波形反演中的深度递进式扩散正则化</span></h1>
+<div class="story-meta">arXiv:2612.30789 · <span class="en">Submitted 18 December 2026</span><span class="zh">2026 年 12 月 18 日提交</span></div>
+<div class="story-body">
+<p class="en">I’m happy to share a new preprint with Tariq Alkhalifah at KAUST on depth-progressive diffusion regularization for full-waveform inversion (DPDiffFWI). The paper is now on arXiv, and we have made the code and data available on GitHub.</p>
+<p class="zh">很高兴与大家分享我和 KAUST 的 Tariq Alkhalifah 教授合作完成的一项工作。我们关于深度递进式扩散正则化全波形反演（DPDiffFWI）的预印本已在 arXiv 上发布，代码和数据也已公开。</p>
+
+<blockquote><div class="q-title">Depth-progressive diffusion-prior-regularized full-waveform inversion</div><div class="q-authors">Shijun Cheng*, Tariq Alkhalifah</div><span class="en">* Corresponding author</span><span class="zh">* 通讯作者</span></blockquote>
+
+<h2><span class="en">The problem</span><span class="zh">研究背景</span></h2>
+
+<p class="en">Partway through a full-waveform inversion (FWI), individual layers may already be easy to trace near the surface. Farther down, it can still be hard to tell a layer from an inversion artifact. With surface acquisition, diving waves and reflections illuminate the upper part of the model from many angles. At depth, angular coverage narrows, and the accuracy of the velocity update also depends on how well we have recovered the overlying layers.</p>
+<p class="zh">做全波形反演（FWI）时，我们常常会看到这样的结果：模型上部的层位已经很清楚了，往下却很难分辨哪些是地层，哪些是反演产生的伪影。对于地表采集的地震数据，潜水波和反射波可以从多个角度照明浅部。到了深部，波场照明和角度覆盖都受到限制，速度的更新也更依赖于上覆地层速度的准确性。于是，同一个模型中，不同深度的反演结果往往先后趋于稳定。</p>
+
+<p class="en">A diffusion model learns spatial patterns from examples of velocity models. These patterns can help where the seismic data provide little information. In conventional diffusion-regularized FWI (DiffFWI), a denoising step acts on the entire model every few iterations. Just when the deeper section needs the most help, that step can also alter details the data have already resolved. Could we apply the prior in a way that follows the progress of the inversion with depth?</p>
+<p class="zh">扩散模型能从已有速度模型中学习地质构造的空间分布规律，为数据约束不足的区域提供先验信息。常用的做法是每隔若干次 FWI 迭代，对整个速度模型做一次扩散去噪。这样一来，深部最需要先验约束的时候，数据已经分辨出的浅部细节也可能被改写。能否让扩散先验的作用范围和方式，随反演由浅入深的收敛过程一起变化？</p>
+
+<h2><span class="en">From velocity model building to inversion</span><span class="zh">从速度建模到全波形反演</span></h2>
+
+<p class="en">In earlier work on velocity model building, we trained a conditional diffusion model to generate a velocity window given the window above it and their positions in depth. Each newly generated window then provides the condition for the next one down.</p>
+<p class="zh">在之前的速度建模工作中，我们训练了一个条件扩散模型。给定一个速度窗口及其深度位置，网络可以生成紧邻其下的窗口。把刚生成的窗口作为下一次生成的条件，就可以沿深度逐窗向下建模。</p>
+
+<p class="en">We first tried a simple experiment outside FWI. We kept the top 32, 64, 96 or 128 grid rows of the true Overthrust model and generated the rest 50 times in each case. With only 32 rows given, a single realization shows distinct layers. Average the 50 realizations, however, and the deeper layers blur because their positions vary from one realization to the next. As we supply more of the model, the thrust body emerges in the average and both the spread and the error decrease.</p>
+<p class="zh">先看一个单独的建模实验。我们从 Overthrust 真实模型顶部依次截取 32、64、96 和 128 个网格点厚的已知区域，每种情况下都向下生成 50 次。只给出顶部 32 个网格点时，单次生成的层位看起来很清晰，可是把 50 次结果平均后，深部构造就模糊了。原因是每次生成的界面位置并不一致。随着已知范围加深，逆冲体的轮廓在平均结果中逐渐显现，生成结果的离散程度和误差也随之减小。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/fig_explain.png" alt="Four sets of Overthrust realizations with progressively thicker known sections" loading="lazy">
+<figcaption><span class="en">Figure 1. The known section grows deeper from left to right. Compare a single realization (b1) with the mean (c1), then with the mean in (c4). The last two rows show the standard deviation across realizations and the absolute error of the mean.</span><span class="zh">图 1｜从左到右，已知区域逐渐加深。比较第一列的单次结果（b1）和平均结果（c1），再看最右列的平均结果（c4）。下方两行分别为 50 次生成的标准差和平均结果的绝对误差。</span></figcaption>
+</figure>
+
+<p class="en">In an inversion we have no access to the true velocities. What we do have is a velocity estimate that improves as FWI fits the observations. We use the part of that estimate we trust to condition the diffusion model, then return the result to FWI. We tested two ways of doing this that give the prior different degrees of influence.</p>
+<p class="zh">在实际反演中，我们当然不知道真实速度。可以利用的是每轮 FWI 根据观测数据更新得到的速度模型。随着反演推进，其中逐渐稳定的部分可以为下一步建模提供条件。我们把这个过程放回 FWI 迭代中，尝试了两种不同强度的正则化方式。</p>
+
+<h2><span class="en">Strategy 1 · Stage-wise regeneration</span><span class="zh">策略一：分阶段重建</span></h2>
+
+<p class="en">After 50 FWI iterations, we keep the inverted velocities above the red dashed line in Figure 2. Starting from random noise, we run a full DDIM reverse sampling sequence conditioned on the window just above the line. The first generated window conditions the second, and so on down to the bottom. We average 50 realizations and blend overlapping windows to obtain the starting model for the next stage of FWI.</p>
+<p class="zh">每完成 50 次 FWI 迭代，我们保留图 2 中红色虚线以上的反演结果。以紧贴虚线上方的速度窗口为条件，从随机噪声出发，经过完整的 DDIM 反向采样生成第一个窗口，再用它生成下一个窗口，直到模型底部。我们对 50 次生成结果取平均，将重叠部分加权融合，用得到的速度模型开始下一阶段的 FWI。</p>
+
+<p class="en">Depth enters twice. Within a stage, the window moves down as we generate the model. Between stages, we move the trust depth <i>D</i><sub>j</sub> down by a fixed increment. A layer that we regenerated at one stage can therefore become part of the FWI estimate we keep at the next.</p>
+<p class="zh">这里有两个沿深度推进的过程。一个发生在同一阶段内，生成窗口从上向下滑动。另一个发生在不同阶段之间，可信深度 <i>D</i><sub>j</sub> 按预设步长逐渐加深。前一阶段需要重新生成的区域，到了下一阶段就可能已经纳入保留的反演结果。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/strategy1.png" alt="Stage-wise FWI with a growing trust depth and sequential DDIM sampling" loading="lazy">
+<figcaption><span class="en">Figure 2. The top row shows one stage of inversion. The blue arrows trace the flow of information between windows while the red boundary stays fixed within that stage.</span><span class="zh">图 2｜上排是一个反演阶段。下方蓝色箭头表示条件在窗口之间依次传递，红色虚线在本阶段内保持不动。</span></figcaption>
+</figure>
+
+<h2><span class="en">Strategy 2 · A single reverse step per window</span><span class="zh">策略二：逐窗单步校正</span></h2>
+
+<p class="en">Full regeneration also replaces any useful information FWI has recovered at depth. Our second strategy gives the network access to that information. Each pass starts with the top 32 rows of the latest FWI model. As the window moves down, the network takes the FWI estimate at that location as <i>x</i><sub>t</sub>, with no added noise. We use the last ten low-noise steps of the diffusion schedule, one per block of 50 FWI iterations. Each window requires just one network evaluation per pass.</p>
+<p class="zh">如果 FWI 已经恢复了部分深部构造，完整重建也会把这些信息一并替换掉。第二种策略给网络保留了使用这些信息的机会。每轮都取最新反演结果顶部 32 个网格点厚的窗口作为起始条件。窗口向下滑动时，网络直接读入该位置的 FWI 结果 <i>x</i><sub>t</sub>，无需额外加噪。我们选用扩散过程末尾的 10 个低噪声时间步，每隔 50 次 FWI 迭代使用其中一步，每个窗口只需运行一次网络。</p>
+
+<p class="en">The network’s clean prediction x̂<sub>0</sub> has two uses in Figure 3. Following the arrow to the right, we blend it into the velocity model for the next block of FWI. Following the lower path, we combine it with the current input to compute the reverse-transition mean <i>μ</i><sub>ℓ</sub>. This mean conditions the next window down.</p>
+<p class="zh">图 3 中，网络预测的去噪结果 x̂<sub>0</sub> 有两个用途。向右的箭头表示将它加权写回速度模型，供下一轮 FWI 使用。沿下方回路，我们用它和当前窗口的输入计算反向转移均值 <i>μ</i><sub>ℓ</sub>，再把这个均值作为条件传给下一个窗口。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/strategy2.png" alt="U-Net output paths for updating the velocity model and conditioning the next window" loading="lazy">
+<figcaption><span class="en">Figure 3. At each new depth the green input comes from the FWI model at that location. The orange input carries information from the preceding window.</span><span class="zh">图 3｜每向下移动一次，绿色输入框从 FWI 模型中读取新的窗口，橙色输入框接收上一窗口传来的条件。</span></figcaption>
+</figure>
+
+<p class="en">Why not write the mean back as well? The mean removes only the fraction of noise prescribed for a step from <i>t</i> to <i>t</i> − 1. FWI artifacts need not follow that schedule. On Overthrust, changing only what we wrote back, from the mean to the clean prediction, reduced the mean absolute velocity error from 176.18 to 127.10 m/s.</p>
+<p class="zh">为什么不把这个均值也写回模型？反向转移均值只去除扩散时间步从 <i>t</i> 到 <i>t</i> − 1 所对应的那部分噪声，而 FWI 伪影并不遵循这套加噪过程。我们在 Overthrust 模型上只改变写回量，直接写入去噪预测后，速度平均绝对误差从 176.18 m/s 降至 127.10 m/s。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/fig7.png" alt="Overthrust comparison of clean prediction and reverse-transition mean" loading="lazy">
+<figcaption><span class="en">Figure 10. Compare the thrust boundaries at 2–3.5 km depth in the true model (a), the clean-prediction update (b) and the mean update (c).</span><span class="zh">图 10｜（a）真实模型，（b）写入去噪预测，（c）写入反向转移均值。对比深度 2 至 3.5 km 处的逆冲体边界。</span></figcaption>
+</figure>
+
+<h2><span class="en">Does a stronger prior always help?</span><span class="zh">先验越强，反演结果越好吗？</span></h2>
+
+<p class="en">We ran 500 FWI iterations for each method on three 2D models. Both strategies applied the prior equally often. What varied was how much of the deeper model the prior could replace. In the next three figures, the top row shows the true model, the starting model and conventional FWI. The bottom row shows whole-model DiffFWI and our two strategies, in that order.</p>
+<p class="zh">我们在三个二维模型上分别进行了 500 次 FWI 迭代。两种策略引入先验的频率相同，区别在于每次对深部速度模型改动的程度。下面三组图的上排依次是真实模型、初始模型和常规 FWI 结果，下排依次是全模型 DiffFWI、策略一和策略二的结果。</p>
+
+<p class="en">Overthrust and the SEG/EAGE salt model both fall within the training distribution. On Overthrust, conventional FWI recovers much of the folding near the surface, yet the nearly horizontal beds beneath the thrust are hard to trace. Whole-model DiffFWI removes some artifacts. With full regeneration, the tip of the thrust and the continuity of the beds below it become much clearer.</p>
+<p class="zh">Overthrust 和 SEG/EAGE 盐丘模型都在训练分布内。在 Overthrust 模型上，常规 FWI 已经能较好地恢复上部褶皱，但逆冲体下方原本近水平的地层仍然难以追踪。全模型 DiffFWI 压制了部分伪影。策略一进一步恢复了逆冲体的尖端及下伏地层的连续性。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/fig1.png" alt="Overthrust inversions and the beds beneath the thrust" loading="lazy">
+<figcaption><span class="en">Figure 4. Overthrust. Follow the beds at about 3.5 km depth across the bottom row. From left to right, the mean absolute errors are 191.43, 50.20 and 127.10 m/s.</span><span class="zh">图 4｜Overthrust 模型。对比下排约 3.5 km 深处的地层。由左至右，速度平均绝对误差分别为 191.43、50.20 和 127.10 m/s。</span></figcaption>
+</figure>
+
+<p class="en">Smoothing the initial salt model nearly erases the sharp velocity jumps at the top and base of the salt. Both strategies recover the top. The difference is easier to see along the base. The single-step result rounds off the boundary, whereas full regeneration captures the transition from the thick body on the left to the thin extension on the right.</p>
+<p class="zh">盐丘模型的初始速度场经过平滑，盐体上下界面的速度突变几乎消失。两种策略都能恢复盐顶，但沿盐底从左向右追踪，差别就很明显。策略二得到的盐底仍偏圆滑，策略一则较好地恢复了盐体从左侧厚部向右侧薄翼过渡的形态。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/fig3.png" alt="Recovered top and base of the SEG/EAGE salt body" loading="lazy">
+<figcaption><span class="en">Figure 6. SEG/EAGE salt. Compare the base of the salt in (e) and (f) with (a). The mean absolute error was 104.50 m/s for Strategy 1 and 330.22 m/s for whole-model DiffFWI.</span><span class="zh">图 6｜SEG/EAGE 盐丘模型。对照真实模型（a），观察（e）和（f）中的盐底。策略一的平均绝对误差为 104.50 m/s，全模型 DiffFWI 为 330.22 m/s。</span></figcaption>
+</figure>
+
+<p class="en">The ranking reversed on Marmousi, which lies outside the training distribution. In Figure 8(e), the deeper interfaces look coherent. Compare the lower left corner with the true model, however, and the steeply dipping thin beds have given way to much flatter layers. Full regeneration now had the largest mean absolute velocity error of the four methods. Single-step correction had the smallest.</p>
+<p class="zh">换到训练分布之外的 Marmousi 模型，两种策略的表现发生了反转。图 8（e）中，深部界面连续，看起来也很合理。但与真实模型对照就会发现，左下方的陡倾薄层被重建成了倾角较小的地层。这一次，完整重建的速度平均绝对误差在四种方法中最大，逐窗单步校正的误差最小。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/fig5.png" alt="Marmousi inversions showing the mismatch in deep bedding" loading="lazy">
+<figcaption><span class="en">Figure 8. Marmousi. Mean absolute errors were 193.04 m/s for Strategy 1 (e) and 180.43 m/s for Strategy 2 (f). Even the best result misses some of the fine layering at the lower left.</span><span class="zh">图 8｜Marmousi 模型。策略一（e）和策略二（f）的平均绝对误差分别为 193.04 和 180.43 m/s。即使是误差最小的策略二，也未能完全恢复左下方的薄层。</span></figcaption>
+</figure>
+
+<details><summary style="cursor:pointer;color:var(--accent);padding:10px 0"><span class="en">Additional test · Removing frequencies below 5 Hz</span><span class="zh">补充实验｜去掉 5 Hz 以下的频率成分</span></summary>
+
+<p class="en">We repeated the Overthrust test without frequencies below 5 Hz. Conventional FWI showed pronounced cycle skipping. The mean absolute error of Strategy 1 rose from 50.20 to 110.72 m/s but remained the lowest of the four.</p>
+<p class="zh">我们还去掉了 Overthrust 数据中 5 Hz 以下的频率成分。常规 FWI 出现明显的周波跳跃。策略一的平均绝对误差从 50.20 增至 110.72 m/s，仍是四种方法中最低的。</p>
+
+<figure class="story-fig">
+<img src="../assets/news/dpdifffwi/fig9.png" alt="Overthrust inversions without frequencies below 5 Hz" loading="lazy">
+<figcaption><span class="en">Figure 12. Overthrust without low frequencies. Panels follow the same order as in Figure 4.</span><span class="zh">图 12｜缺失低频时的 Overthrust 反演结果。各子图的排列与图 4 相同。</span></figcaption>
+</figure>
+
+</details>
+
+<p class="en">What stayed with us from Marmousi was how convincing an interface could look in the wrong place. In deciding how much influence to give the prior, we need to consider both where the data lose sensitivity and how well the training examples represent the geology of the target area. We plan to explore these questions in 3D inversion and on field data.</p>
+<p class="zh">对我们来说，Marmousi 算例最值得注意的地方，是一条看起来很清晰的界面也可能出现在错误的位置。将扩散先验用于 FWI 时，除了考虑数据在什么深度开始缺乏约束，还需要判断训练样本能否代表目标区的地质构造。接下来，我们希望在三维反演和实际地震资料上进一步检验这两种策略。</p>
+<div class="story-links"><a href="https://arxiv.org/abs/2612.30789">arXiv:2612.30789</a><a href="https://arxiv.org/pdf/2612.30789">PDF</a><a href="https://github.com/DeepWave-KAUST/DPDiffFWI2D-pub"><span class="en">Code and data</span><span class="zh">代码与数据</span></a></div></div>
+</article>
+<footer class="site-footer">
+<div class="who">
+<strong><span class="en">Shijun Cheng</span><span class="zh">程时俊</span></strong>
+<div><span class="en">Research Scientist, DeepWave Consortium</span><span class="zh">DeepWave 联盟 研究科学家</span></div>
+<div><span class="en">KAUST, Thuwal, Saudi Arabia</span><span class="zh">沙特阿拉伯 图瓦 阿卜杜拉国王科技大学</span></div>
+</div>
+<div class="links">
+<a href="mailto:sjcheng.academic@gmail.com">sjcheng.academic@gmail.com</a>
+<a href="https://github.com/sunnymontas927" target="_blank" rel="noopener">GitHub</a>
+<a href="https://scholar.google.com/citations?user=_MWOGgoAAAAJ&amp;hl=zh-CN&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://www.linkedin.com/in/shijun-cheng-38598a291/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</footer>
+</div>
+<script src="../js/site.js"></script>
+</body>
+</html>

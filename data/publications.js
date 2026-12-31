@@ -33,6 +33,7 @@ const GEO = "Geophysics", GJI = "Geophysical Journal International", GP = "Geoph
 
 window.JOURNALS = [
   // ---- 2026 ----
+  { y: 2026, a: [SC + "*", TA], t: "Depth-progressive diffusion-prior-regularized full-waveform inversion", v: "arXiv:2612.30789", news: "news/2026-dpdifffwi.html", s: "Preprint", link: "https://arxiv.org/abs/2612.30789", pdf: "https://arxiv.org/pdf/2612.30789", code: "https://github.com/DeepWave-KAUST/DPDiffFWI2D-pub" },
   { y: 2026, a: [HT, SC + "*", "Xiangfang Zeng", WM], t: "Mean-teacher-guided iterative data refinement for self-supervised distributed acoustic sensing data denoising", v: "arXiv:2612.26420", s: "Preprint", link: "https://arxiv.org/abs/2612.26420", pdf: "https://arxiv.org/pdf/2612.26420", code: "https://github.com/RCCEG-APM/MTIDR-DAS" },
   { y: 2026, pdf: "2026-surface-related-multiple-suppression.pdf", a: [SC, "Ning Wang", TA], t: "Self-supervised seismic surface-related multiple suppression with multidimensional convolution", v: GEO, s: "Accepted", link: "https://arxiv.org/abs/2505.00419", code: "https://github.com/DeepWave-KAUST/SSL-Multiples-Attenuation-pub"},
   { y: 2026, pdf: "2026-physics-informed-conditional-diffusion.pdf", a: [SC, XM, TA], t: "Physics-informed conditional diffusion model for generalizable elastic wave-mode separation", v: GEO, s: "Accepted", link: "https://arxiv.org/abs/2506.23007", code: "https://github.com/DeepWave-KAUST/DiffSeparation-pub"},
